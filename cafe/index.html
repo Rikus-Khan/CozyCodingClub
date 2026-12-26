@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cat Potion Café - Cozy Coding Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --night: #1d1530; --bark: #3a2538; --wood: #6b4438; --plank: #a87350; --paper: #fbecc9; --ink: #3a2538; --moss: #4f7d45; --leaf: #8fd07a; --gold: #ffd97a; --rose: #d9486f;
+          --pixel: 'Press Start 2P', monospace; --body: 'VT323', monospace; }
+  html, body { height: 100%; }
+  body { background: var(--night); color: var(--paper); font: 21px/1.2 var(--body); overflow: hidden; }
+  #app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  button { font: inherit; color: var(--ink); cursor: pointer; background: var(--paper); border: 3px solid var(--wood); padding: 8px 14px; min-height: 44px; box-shadow: 0 4px 0 var(--bark); touch-action: manipulation; }
+  button:hover { background: #fff8e4; }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--bark); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  button.main { background: var(--leaf); font-size: 24px; }
+  button.main:hover { background: #a9e394; }
+  img { image-rendering: pixelated; display: block; }
+
+  /* Top bar */
+  #hud { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; padding: 6px 12px; background: var(--bark); border-bottom: 4px solid var(--wood); }
+  .stat { display: flex; align-items: center; gap: 6px; font-size: 24px; white-space: nowrap; }
+  #tools { margin-left: auto; display: flex; gap: 6px; }
+  #tools button { padding: 4px; width: 44px; display: grid; place-items: center; box-shadow: none; background: #57394c; border-color: #7a5464; position: relative; }
+  #tools button[aria-pressed="false"] img { opacity: .35; }
+  #tools button[aria-pressed="false"]::after { content: ''; position: absolute; width: 36px; height: 4px; background: #ff8fa8; transform: rotate(-45deg); }
+
+  /* The café */
+  #stage { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; overflow: hidden; }
+  #world { outline: none; image-rendering: pixelated; touch-action: none; cursor: pointer; }
+  #coach { display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--paper); color: var(--ink); border-top: 4px solid var(--moss); padding: 4px 12px; font-size: 23px; min-height: 58px; }
+  #coach button { font-size: 18px; padding: 4px 8px; flex: none; box-shadow: none; }
+  #toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 20px); background: var(--bark); border: 3px solid var(--gold); padding: 6px 14px; font-size: 23px; text-align: center; pointer-events: none; }
+  [hidden] { display: none !important; }
+
+  /* Orders and what you're carrying */
+  #bar { display: flex; gap: 10px; padding: 8px 12px; background: var(--bark); border-top: 4px solid var(--wood); min-height: 86px; align-items: stretch; }
+  #carry { flex: none; display: flex; align-items: center; gap: 4px; padding-right: 10px; border-right: 3px solid var(--wood); min-width: 112px; }
+  #carry button { padding: 3px; box-shadow: none; }
+  #orders { display: flex; gap: 8px; overflow-x: auto; flex: 1; align-items: stretch; }
+  .hint { align-self: center; color: #d9bfc4; }
+  .ticket { flex: none; display: flex; align-items: center; gap: 8px; text-align: left; padding: 4px 10px; box-shadow: none; }
+  .ticket .steps { display: flex; align-items: center; margin-top: 2px; }
+  .ticket .steps img { width: 24px; height: 24px; }
+
+  /* Title */
+  #title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; text-align: center; background: linear-gradient(#1d153033, #1d1530a0 30%, #1d1530a0 65%, #1d153000); overflow: auto; }
+  h1 { font: clamp(20px, 5vw, 46px)/1.35 var(--pixel); color: var(--paper); text-shadow: 0 4px 0 var(--rose), 0 8px 0 var(--bark); }
+  #title p { font-size: 25px; text-shadow: 0 2px 0 var(--night); max-width: 34ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  #title .mode { width: 250px; padding: 12px; display: flex; flex-direction: column; justify-content: center; }
+  .mode b { font-size: 29px; font-weight: normal; }
+
+  /* Pop-ups */
+  dialog { margin: auto; background: var(--paper); color: var(--ink); border: 6px solid var(--wood); box-shadow: 0 0 0 4px var(--bark); padding: 16px; max-width: min(680px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; }
+  dialog::backdrop { background: #140d22b8; }
+  dialog h2 { font: 17px/1.5 var(--pixel); color: #6b2f52; margin-bottom: 8px; text-align: center; }
+  dialog p { text-align: center; margin: 6px 0; }
+  dialog .row { margin-top: 12px; }
+  #panel { display: block; margin: 8px auto; image-rendering: pixelated; touch-action: none; cursor: pointer; border: 4px solid var(--wood); width: min(576px, 100%, calc((100dvh - 230px) * 1.6)); min-width: min(256px, 100%); }
+  .pick { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 96px; }
+  .glowing { background: #fff3a8; border-color: #c98a1c; }
+  .recipe { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 3px dotted #c9a878; }
+  .recipe h3 { font: 26px var(--body); color: #6b2f52; }
+  .recipe .steps, .big-steps { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .recipe .steps span, .big-steps span { display: inline-flex; align-items: center; gap: 4px; }
+  .big-steps { flex-direction: column; font-size: 24px; width: max-content; max-width: 100%; margin: 8px auto; }
+  #maker { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+  #maker canvas { width: 168px; height: 204px; image-rendering: pixelated; background: #59784f; border: 4px solid var(--wood); }
+  fieldset { border: 0; margin-bottom: 8px; } legend { font-size: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { padding: 4px 9px; min-width: 44px; box-shadow: none; }
+  .chips button[aria-pressed="true"] { background: var(--gold); outline: 3px solid #6b2f52; }
+  @media (max-width: 560px) { #maker { grid-template-columns: 1fr; justify-items: center; } #maker canvas { width: 112px; height: 136px; } .stat { font-size: 21px; } #hud { gap: 4px 12px; } #carry { min-width: 84px; } }
+  @media (max-height: 480px) { #hud { padding: 1px 10px; flex-wrap: nowrap; } #bar { min-height: 62px; padding: 3px 10px; } .ticket { padding: 1px 8px; } h1 { font-size: 22px; } #title { gap: 6px; justify-content: safe center; } #title p { font-size: 20px; } dialog { padding: 8px; } #panel { width: min(100%, calc((100dvh - 190px) * 1.6)); } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud" hidden>
+    <span class="stat" id="count"></span><span class="stat" id="coins"></span><span class="stat" id="oops"></span>
+    <div id="tools"></div>
+  </div>
+  <div id="stage">
+    <canvas id="world" tabindex="0" aria-label="The café. Tap where you want to go, or use the arrow keys to walk and Space to use things."></canvas>
+    <div id="toast" role="status" hidden></div>
+    <div id="title">
+      <h1>Cat Potion Café</h1>
+      <p>Brew cozy potions for the cats of the forest.</p>
+      <div class="row">
+        <button class="mode main" data-mode="challenge"><b>Challenge</b><span id="challengeInfo"></span></button>
+        <button class="mode" data-mode="free"><b>Free play</b><span>No timers and no losing</span></button>
+      </div>
+      <button id="change">Change my character</button>
+    </div>
+  </div>
+  <div id="coach" hidden><span></span><button>Skip tutorial</button></div>
+  <div id="bar" hidden><div id="carry"></div><div id="orders"></div></div>
+</div>
+<dialog id="pop"></dialog>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
