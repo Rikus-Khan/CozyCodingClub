@@ -400,6 +400,20 @@ function winCafe() {
   Sound.fx('win'); for (let i = 0; i < 6; i++) sparkle(80 + i * 65, 110 + rand(60), pick(['#ffe27a', '#ff9cc4', '#8fd8ff']), 14);
   popup('You finished the first café!', [row(img(icon('heart'), 88)), para(GOAL + ' happy guests! You earned the key to café 2.'), para('Café 2 is still being built. Your progress is safe, so keep serving here as long as you like.'), row(button('Keep brewing', closePop, 'main'))], { escape: closePop });
 }
+let forestPic;
+// Shows which cafés you have and which are still locked
+function showCafes() {
+  const left = Math.max(1, GOAL - save.orders), more = left === 1 ? ' more order' : ' more orders';
+  const c = el('canvas', { width: 480, height: 270 }), x = c.getContext('2d'); x.drawImage(roomArt, 0, 0); x.beginPath(); x.arc(218, 57, 37, 0, TAU); x.clip(); x.drawImage(viewArt, 178, 17);
+  if (!forestPic) { forestPic = img(c, 240); forestPic.height = 135; }
+  const list = [
+    { name: 'Forest cottage', have: true, pic: forestPic, note: 'You have this café!' },
+    { name: 'Ocean café', have: false, note: save.cafe2 ? 'You have the key! Opening soon' : 'Locked: ' + left + more },
+  ];
+  const have = list.filter(o => o.have).length;
+  popup('My cafés', [para('You have ' + have + ' of ' + list.length + ' cafés in Challenge.'), row(...list.map(o => el('div', { className: 'place card' + (o.have ? ' have' : ' locked') },
+    el('div', { className: 'view' }, o.pic || el('span', { className: 'mystery', textContent: '?' }), o.have ? '' : img(icon('lock'), 44, 'Locked')), el('b', { textContent: o.name }), el('span', { textContent: o.note })))), row(button('Close', closePop, 'main'))], { escape: closePop });
+}
 function showMaker(done) {
   const look = { ...(save.look || defaultLook()) }, view = el('canvas', { width: 56, height: 68 }), form = el('div');
   const groups = [['Animal', 'animal', { cat: 'Cat', wolf: 'Wolf', fox: 'Fox', bunny: 'Bunny', bear: 'Bear' }], ['Fur', 'fur', FURS], ['Markings', 'pattern', { '': 'Plain', tabby: 'Stripes', calico: 'Patches', tuxedo: 'Tuxedo', points: 'Mask' }],
@@ -651,11 +665,11 @@ function toTitle() {
   [TABLES[3], TABLES[4], TABLES[2]].forEach((t, i) => guests.push({ look: [{ animal: 'cat', fur: 'grey', pattern: 'tabby', hat: 'flowers' }, { animal: 'fox', fur: '#e8834a', pattern: '', hat: 'none', scarf: '#6fae62' }, { animal: 'cat', fur: 'cream', pattern: 'points', hat: 'mushroom' }][i], table: t, x: t.x, y: t.y - 15, dir: 'front', walk: 0, path: [], state: 'waiting', recipe: RECIPES[i], wait: 0, mood: 0, blink: i }));
 }
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => begin(b.dataset.mode));
-$('change').onclick = () => showMaker(); $('coach').querySelector('button').onclick = () => { endTutorial(); cv.focus(); };
+$('change').onclick = () => showMaker(); $('cafes').onclick = showCafes; $('coach').querySelector('button').onclick = () => { endTutorial(); cv.focus(); };
 addEventListener('pointerdown', () => Sound.start(), true); addEventListener('keydown', () => Sound.start(), true);
-for (const [k, label] of [['shop', 'Helper shop'], ['book', 'Recipe book'], ['music', 'Music'], ['nature', 'Nature sounds'], ['sound', 'Potion sounds'], ['home', 'Go to title']]) {
-  const b = el('button', { title: label }, img(icon(k), 30, label));
-  if (k === 'shop') b.onclick = showShop; else if (k === 'book') b.onclick = showBook; else if (k === 'home') b.onclick = toTitle;
+for (const [k, label] of [['shop', 'Helper shop'], ['cafes', 'My cafés'], ['book', 'Recipe book'], ['music', 'Music'], ['nature', 'Nature sounds'], ['sound', 'Potion sounds'], ['home', 'Go to title']]) {
+  const b = el('button', { title: label }, img(icon(k === 'cafes' ? 'map' : k), 30, label));
+  if (k === 'cafes') b.onclick = showCafes; else if (k === 'shop') b.onclick = showShop; else if (k === 'book') b.onclick = showBook; else if (k === 'home') b.onclick = toTitle;
   else { b.setAttribute('aria-pressed', Sound.on[k]); b.onclick = () => { Sound.toggle(k); b.setAttribute('aria-pressed', Sound.on[k]); save.sound = { ...Sound.on }; store(); }; }
   $('tools').append(b);
 }

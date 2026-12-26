@@ -74,6 +74,14 @@
   #potionName::placeholder { color: #8a7078; }
   .recipe button { margin-top: 6px; padding: 4px 12px; font-size: 20px; }
   .big-steps span { flex-wrap: wrap; }
+  .card { width: 270px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; font-size: 22px; text-align: center; border: 3px solid var(--wood); background: #f3dfb4; }
+  .card.have { background: #d9f0c4; border-color: var(--moss); }
+  .card b { font-size: 26px; font-weight: normal; color: #6b2f52; }
+  .card .view { position: relative; width: 240px; max-width: 100%; aspect-ratio: 16 / 9; background: #3a2538; display: grid; place-items: center; }
+  .card .view img { max-width: 100%; }
+  .card.locked .view > img:first-child:not(:last-child) { filter: brightness(.35); }
+  .card.locked .view > img:last-child { position: absolute; right: 8px; bottom: 8px; }
+  .mystery { font: 44px var(--pixel); color: #8a6f88; }
   .recipe h3 { font: 26px var(--body); color: #6b2f52; }
   .recipe .steps, .big-steps { display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .recipe .steps span, .big-steps span { display: inline-flex; align-items: center; gap: 4px; }
@@ -105,15 +113,15 @@
         <button class="mode main" data-mode="challenge"><b>Challenge</b><span id="challengeInfo"></span></button>
         <button class="mode" data-mode="free"><b>Free play</b><span>No timers and no losing</span></button>
       </div>
-      <button id="change">Change my character</button>
+      <div class="row"><button id="cafes">My cafés</button><button id="change">Change my character</button></div>
     </div>
   </div>
   <div id="coach" hidden><span></span><button>Skip tutorial</button></div>
   <div id="bar" hidden><div id="carry"></div><div id="orders"></div></div>
 </div>
 <dialog id="pop"></dialog>
-<script src="art.js"></script>
-<script src="sound.js"></script>
-<script src="game.js"></script>
+<script src="art.js?v=2"></script>
+<script src="sound.js?v=2"></script>
+<script src="game.js?v=2"></script>
 </body>
 </html>
