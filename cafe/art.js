@@ -86,6 +86,9 @@ const ICONS = {
   mint(p) { leafShape(p, 10, 17, -.8, -1.05, '#4fb56a'); leafShape(p, 10, 17, .8, -1.05, '#6fcf7c'); leafShape(p, 10, 14, 0, -1.4, '#5cc474'); },
   star(p) { petals(p, 10, 10, 5, 5, 3.3, '#ffd45e', '#ff8fb8'); },
   dew(p) { drop(p, 10, 12, '#6cc8f5'); },
+  acorn(p) { p.ball(10, 12.5, 5, 6, '#c98a4a', .3); p.rect(9, 18, 2, 1, '#8a5a34'); p.ball(10, 7.5, 6.5, 3.8, '#8a5a3c', .2); for (let i = 0; i < 5; i++) p.dot(5 + i * 2.4, 7 + i % 2 * 2, '#5f3b30'); p.rect(9, 2, 2, 3, '#6b4438'); },
+  cherry(p) { for (let i = 0; i < 9; i++) p.dot(11 - i * .6, 3 + i, '#5b8a48').dot(11 + i * .45, 3 + i, '#5b8a48'); p.ball(5.5, 14, 4, 4, '#e2405a', .3); p.ball(14.5, 14.5, 4, 4, '#d0344f', .3); p.rect(4, 12, 1, 1, '#ffd0d8').rect(13, 12, 1, 1, '#ffd0d8'); leafShape(p, 11, 3, .8, .1, '#6fbf5c'); },
+  feather(p) { for (let i = 0; i < 15; i++) { const w = Math.sin((i + 1) / 16 * Math.PI) * 4.2 + .8; p.flat(4.5 + i * .75, 17 - i, w * .8, 1.4, i > 10 ? '#7f8fd8' : i % 4 === 3 ? '#a9b4e8' : '#dfe4fb'); } for (let i = 0; i < 17; i++) p.dot(3 + i * .75, 19 - i, '#6a72b0'); },
   cream(p) { p.ball(10, 14, 7.5, 4, '#fff3e6', .5); p.ball(10, 10, 5.4, 3.4, '#fff3e6', .5); p.ball(10, 6.5, 3, 2.6, '#fff8ee', .5); p.dot(10, 3, '#fff8ee'); },
   flower(p) { petals(p, 10, 10, 6, 5, 3, '#ff8fc0', '#ffe07a'); },
   shroomlet(p) { shroom(p, 10, 18, 11, '#e8504f'); },
@@ -96,6 +99,7 @@ const ICONS = {
   music(p) { p.ball(5.5, 15, 3, 2.5, '#c99bff', .3); p.ball(14.5, 13, 3, 2.5, '#c99bff', .3); p.rect(7, 5, 2, 10, '#c99bff').rect(16, 3, 2, 10, '#c99bff').rect(7, 3, 11, 3, '#dcbcff'); },
   nature(p) { leafShape(p, 4, 16, 1.4, -1.35, '#6fcf7c'); },
   sound(p) { p.rect(3, 8, 4, 5, '#8fd8ff').poly([[7, 8], [12, 3], [12, 18], [7, 13]], '#8fd8ff'); p.rect(14, 8, 1, 5, '#d6f1ff').rect(16, 6, 1, 9, '#d6f1ff'); },
+  shop(p) { p.rect(6, 3, 9, 2, '#e8b078').rect(5, 4, 2, 5, '#e8b078').rect(14, 4, 2, 5, '#e8b078'); p.rect(3, 8, 15, 10, '#d9607f').rect(3, 8, 15, 2, '#f08aa4').rect(3, 16, 15, 2, '#a8405f'); p.ball(10.5, 13, 3.4, 3.4, '#ffd05a', .5); },
   home(p) { p.rect(5, 10, 11, 8, '#d9a26a').poly([[10.5, 2], [19, 11], [2, 11]], '#c45a5a'); p.rect(9, 13, 3, 5, '#6b3f3a'); },
   oops(p) { shroom(p, 10, 18, 11, '#8c7b9c', '#c9bcc8'); },
 };
@@ -239,8 +243,8 @@ function drawChar(look, dir = 'front', frame = 0, mood = '') {
 
 /* ───────── The forest cottage ───────── */
 const ROOM = { w: 480, h: 270, wall: 114 };
-const JARS = ['berry', 'glow', 'honey', 'mint', 'star', 'dew'].map((k, i) => ({ k, x: 38 + i % 3 * 40, y: i < 3 ? 52 : 96 }));
-const TABLES = [[75, 200], [240, 198], [405, 200], [150, 258], [330, 258]].map(([x, y]) => ({ x, y }));
+const JARS = ['berry', 'glow', 'honey', 'mint', 'star', 'dew', 'acorn', 'cherry', 'feather'].map((k, i) => ({ k, x: 38 + i % 3 * 40, y: 40 + Math.floor(i / 3) * 33 }));
+const TABLES = [[75, 206], [240, 198], [405, 200], [150, 258], [330, 258]].map(([x, y]) => ({ x, y }));
 const CAULDRON = { x: 318, y: 128 }, COUNTER = { x: 420, y: 128 };
 const LANTERNS = [[60, 14], [152, 20], [276, 20], [366, 16], [446, 14]];
 
@@ -285,12 +289,12 @@ function paintRoom() {
   p.rect(170, 97, 96, 6, '#b27c52').rect(170, 97, 96, 1, '#dba873').rect(170, 103, 96, 2, '#5a3a34');
   [[182, '#c96f54'], [252, '#7a86b8']].forEach(([x, c], i) => { fern(p, x, 90, 15, i ? '#6fae62' : '#55995a'); p.ball(x, 93, 6, 5, c); p.rect(x - 7, 88, 14, 2, ramp(c)[3]); });
   // ingredient shelves
-  [54, 98].forEach(y => {
-    p.rect(12, y - 40, 132, 40, '#4f3238'); for (let x = 12; x < 144; x += 11) p.rect(x, y - 40, 1, 40, '#3d2630');
+  [42, 75, 108].forEach(y => {
+    p.rect(12, y - 30, 132, 30, '#4f3238'); for (let x = 12; x < 144; x += 11) p.rect(x, y - 30, 1, 30, '#3d2630');
     p.rect(8, y, 140, 5, '#b07a50').rect(8, y, 140, 1, '#e0b07a').rect(8, y + 4, 140, 1, '#6b4438').rect(12, y + 5, 132, 2, '#3a2430');
   });
-  p.rect(8, 12, 5, 92, '#8f5f44').rect(8, 12, 1, 92, '#c08a5e').rect(143, 12, 5, 92, '#8f5f44').rect(143, 12, 1, 92, '#c08a5e').rect(8, 11, 140, 4, '#a87350').rect(8, 11, 140, 1, '#d8a470');
-  shroom(p, 17, 54, 7, '#e2574f'); shroom(p, 139, 98, 7, '#e8a04a'); for (let i = 0; i < 24; i++) p.ball(10 + R() * 136, R() > .5 ? 55 : 99, 2.5, 1.4, '#5f8f4a');
+  p.rect(8, 12, 5, 100, '#8f5f44').rect(8, 12, 1, 100, '#c08a5e').rect(143, 12, 5, 100, '#8f5f44').rect(143, 12, 1, 100, '#c08a5e').rect(8, 11, 140, 4, '#a87350').rect(8, 11, 140, 1, '#d8a470');
+  shroom(p, 17, 42, 7, '#e2574f'); shroom(p, 139, 75, 7, '#e8a04a'); shroom(p, 17, 108, 6, '#58d8c0'); for (let i = 0; i < 24; i++) p.ball(10 + R() * 136, 43 + Math.floor(R() * 3) * 33, 2.5, 1.4, '#5f8f4a');
   // stone hearth
   p.rect(280, 0, 76, wall + 6, '#4a4258');
   for (let y = -3, r = 0; y < wall + 4; y += 11, r++) for (let x = 280 - (r % 2) * 8; x < 354; x += 17) {
@@ -343,6 +347,13 @@ function paintTable() {
   p.flat(28, 14, 23, 9, '#7a4c3c'); p.flat(28, 12, 23, 8.5, '#d9a873'); [[19, 6.8, '#c08c5c'], [17, 6, '#e2b680'], [11, 3.8, '#c08c5c'], [9, 3, '#e2b680'], [3, 1, '#b07c50']].forEach(a => p.flat(28, 12, a[0], a[1], a[2]));
   p.ball(11, 30, 4, 2.4, '#6b9a4e'); p.ball(44, 31, 5, 2.4, '#5f8f4a'); shroom(p, 45, 32, 7, '#e2574f');
   p.rect(41, 7, 4, 5, '#fff0d0').rect(40, 11, 6, 2, '#b98556');
+  return p.outline().c;
+}
+function paintStation() {                 // the mixer's smaller cauldron on a stone stove
+  const p = new Px(44, 50);
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 4; x++) p.ball(7 + x * 10 + y * 1, 38 + y * 7, 5.6, 4.2, ['#8a8298', '#7b8a92', '#a08f94'][(x + y) % 3]);
+  p.rect(14, 38, 16, 11, '#2a1a28'); p.ball(22, 24, 18, 13, '#4d7274'); p.flat(22, 14, 17, 5, '#79a3a0'); p.flat(22, 14, 14.5, 3.6, '#1f2a34');
+  p.ball(4, 21, 2.4, 3, '#5f8a88'); p.ball(40, 21, 2.4, 3, '#4d7274'); drawTop(p, 'star', 22, 33, 14);
   return p.outline().c;
 }
 function paintCauldron() {
