@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Cat Potion Café - Cozy Coding Club</title>
+<link rel="icon" type="image/png" href="logo-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -52,6 +53,7 @@
   /* Title */
   #title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; text-align: center; background: linear-gradient(#1d153033, #1d1530a0 30%, #1d1530a0 65%, #1d153000); overflow: auto; }
   h1 { font: clamp(20px, 5vw, 46px)/1.35 var(--pixel); color: var(--paper); text-shadow: 0 4px 0 var(--rose), 0 8px 0 var(--bark); }
+  h1 img { height: min(392px, 44vh); width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
   #title p { font-size: 25px; text-shadow: 0 2px 0 var(--night); max-width: 34ch; }
   .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   #title .mode { width: 250px; padding: 12px; display: flex; flex-direction: column; justify-content: center; }
@@ -94,7 +96,7 @@
   .chips button { padding: 4px 9px; min-width: 44px; box-shadow: none; }
   .chips button[aria-pressed="true"] { background: var(--gold); outline: 3px solid #6b2f52; }
   @media (max-width: 560px) { .helper { flex-wrap: wrap; } .helper > div { flex: 1 1 60%; } .helper button { width: 100%; } #maker { grid-template-columns: 1fr; justify-items: center; } #maker canvas { width: 112px; height: 136px; } .stat { font-size: 21px; } #hud { gap: 4px 12px; } #carry { min-width: 84px; max-width: 160px; } }
-  @media (max-height: 480px) { #hud { padding: 1px 10px; flex-wrap: nowrap; } #bar { min-height: 62px; padding: 3px 10px; } .ticket { padding: 1px 8px; } h1 { font-size: 22px; } #title { gap: 6px; justify-content: safe center; } #title p { font-size: 20px; } dialog { padding: 8px; } #panel { width: min(100%, calc((100dvh - 190px) * 1.6)); } }
+  @media (max-height: 480px) { h1 img { height: 36vh; } #title p { display: none; } #title .mode { padding: 6px; } #hud { padding: 1px 10px; flex-wrap: nowrap; } #bar { min-height: 62px; padding: 3px 10px; } .ticket { padding: 1px 8px; } h1 { font-size: 22px; } #title { gap: 6px; justify-content: safe center; } #title p { font-size: 20px; } dialog { padding: 8px; } #panel { width: min(100%, calc((100dvh - 190px) * 1.6)); } }
 </style>
 </head>
 <body>
@@ -107,7 +109,7 @@
     <canvas id="world" tabindex="0" aria-label="The café. Tap where you want to go, or use the arrow keys to walk and Space to use things."></canvas>
     <div id="toast" role="status" hidden></div>
     <div id="title">
-      <h1>Cat Potion Café</h1>
+      <h1><img src="logo.png" alt="Cat Potion Café"></h1>
       <p>Brew cozy potions for the cats of the forest.</p>
       <div class="row">
         <button class="mode main" data-mode="challenge"><b>Challenge</b><span id="challengeInfo"></span></button>
