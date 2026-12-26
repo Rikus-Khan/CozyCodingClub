@@ -51,6 +51,10 @@ body {
 }
 
 /* Calculator wrapper for scaling */
+/* Link back to the Cozy Coding Club homepage */
+.home-link { position: fixed; top: 8px; left: 8px; z-index: 30; padding: 8px 12px; font-size: 15px; line-height: 1.4; color: #ffe0b2; text-decoration: none; background: rgba(20, 12, 40, 0.75); border: 1px solid rgba(255, 224, 178, 0.35); border-radius: 12px; }
+.home-link:hover, .home-link:focus-visible { background: #c2185b; color: #fff; }
+
 #calc-wrapper {
   z-index: 10;
   display: flex;
@@ -388,6 +392,8 @@ body {
 <div id="bg-canvas"></div>
 <canvas id="particle-canvas"></canvas>
 <canvas id="star-canvas"></canvas>
+
+<a href="../index.html" class="home-link" title="Back to Cozy Coding Club">&lsaquo; Home</a>
 
 <div id="calc-wrapper">
   <!-- Options panel slides out to the left -->

@@ -283,8 +283,13 @@
     color: var(--cyan);
     text-decoration: none;
     position: absolute;
-    top: 12px;
-    left: 16px;
+    top: 8px;
+    left: 8px;
+    padding: 8px 10px;
+    line-height: 1.4;
+    background: var(--bg);
+    border: 2px solid var(--cyan);
+    border-radius: 6px;
     transition: color 0.2s;
     z-index: 50;
   }
@@ -1228,6 +1233,8 @@
 
   /* ── Responsive ────────────────────────────────────── */
   @media (max-width: 600px) {
+    /* Pet names get their own row, below the home and pause buttons */
+    .pet-switcher { top: 52px; max-width: 94%; }
     .animal-grid {
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
@@ -1251,6 +1258,9 @@
 <body>
 
 <div class="starfield"></div>
+
+<!-- Link back to the Cozy Coding Club homepage (shows on every screen) -->
+<a href="../index.html" class="back-link" title="Back to Cozy Coding Club">&lt; home</a>
 
 <!-- ════════════════════════════════════════════════════
      SCREEN 1: Pick your animal
@@ -1289,7 +1299,7 @@
      SCREEN 4: The actual game!
      ════════════════════════════════════════════════════ -->
 <div id="game-screen" class="hidden">
-  <a href="/" class="back-link">&lt; back</a>
+
 
   <div class="pet-switcher" id="pet-switcher"></div>
   <button class="pause-btn" id="pause-btn">PAUSE</button>

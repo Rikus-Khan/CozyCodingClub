@@ -54,6 +54,9 @@
   #title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; text-align: center; background: linear-gradient(#1d153033, #1d1530a0 30%, #1d1530a0 65%, #1d153000); overflow: auto; }
   h1 { font: clamp(20px, 5vw, 46px)/1.35 var(--pixel); color: var(--paper); text-shadow: 0 4px 0 var(--rose), 0 8px 0 var(--bark); }
   h1 img { height: min(392px, 44vh); width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
+  /* Link back to the Cozy Coding Club homepage */
+  #club { position: absolute; top: 10px; left: 10px; padding: 7px 12px; min-height: 44px; display: flex; align-items: center; color: var(--ink); background: var(--paper); border: 3px solid var(--wood); box-shadow: 0 4px 0 var(--bark); text-decoration: none; font-size: 20px; }
+  #club:hover { background: #fff8e4; }
   #title p { font-size: 25px; text-shadow: 0 2px 0 var(--night); max-width: 34ch; }
   .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   #title .mode { width: 250px; padding: 12px; display: flex; flex-direction: column; justify-content: center; }
@@ -109,6 +112,7 @@
     <canvas id="world" tabindex="0" aria-label="The café. Tap where you want to go, or use the arrow keys to walk and Space to use things."></canvas>
     <div id="toast" role="status" hidden></div>
     <div id="title">
+      <a id="club" href="../index.html">‹ Cozy Coding Club</a>
       <h1><img src="logo.png" alt="Cat Potion Café"></h1>
       <p>Brew cozy potions for the cats of the forest.</p>
       <div class="row">
