@@ -129,7 +129,7 @@ const Kit = {
   },
   focus() { if (this.state === 'play') $('world').focus({ preventScroll: true }); },
   put() { try { localStorage.setItem(this.key, JSON.stringify(this.data)); } catch (e) { /* playing without saving is fine */ } },
-  say(id) { const b = this.data.best[id]; return b == null ? '' : 'Best: ' + (this.game.bestText ? this.game.bestText(b) : b); },
+  say(id) { const b = this.data.best[id]; return b == null ? '' : 'Best: ' + (this.game.bestText ? this.game.bestText(b, id) : b); },
   menu(...nodes) {
     const m = $('menu'); m.hidden = !nodes.length; m.replaceChildren(...nodes.filter(Boolean)); this.pauseBtn.disabled = this.state !== 'play'; m.scrollTop = 0;
     const b = m.querySelector('button.main'); if (b) b.focus({ preventScroll: true });
@@ -157,7 +157,7 @@ const Kit = {
     if (isBest) this.data.best[this.mode] = v; this.put(); this.pauseBtn.disabled = true;
     setTimeout(() => {
       if (this.state !== 'over') return; const b = el('button', { className: 'main', disabled: true, onclick: () => this.play() }, 'Play again');
-      this.menu(el('h1', {}, msg), el('p', { className: 'big' }, g.bestText && v != null ? g.bestText(v) : this.score + ' points'), el('p', {}, isBest ? 'That\'s a new best!' : this.say(this.mode)), g.overNote ? el('p', {}, g.overNote()) : null, el('div', { className: 'row' }, b, ...this.extras(), el('button', { onclick: () => this.toTitle() }, 'Back to title')));
+      this.menu(el('h1', {}, msg), el('p', { className: 'big' }, g.bestText && v != null ? g.bestText(v, this.mode) : this.score + ' points'), el('p', {}, isBest ? 'That\'s a new best!' : this.say(this.mode)), g.overNote ? el('p', {}, g.overNote()) : null, el('div', { className: 'row' }, b, ...this.extras(), el('button', { onclick: () => this.toTitle() }, 'Back to title')));
       setTimeout(() => { b.disabled = false; b.focus({ preventScroll: true }); }, 350);
     }, 900);
   },
