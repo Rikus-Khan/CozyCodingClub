@@ -9,8 +9,7 @@ const TUTORIAL_PLAYS = 2;    // the tutorial shows the first 2 times you play
 const WALK_SPEED = 115;
 const MIX_TIME = 7;          // seconds the mixer needs for one potion
 const SHOP_OPENS = 12;       // guests to serve before the helper shop opens
-const HELPER_COINS = 10;     // what each helper costs...
-const HELPER_ORDERS = 1;     // ...and how much your order count goes down (Challenge only)
+const HELPER_COINS = 10;     // what each helper costs. Your order count never goes down
 const HELPERS = [
   { id: 'taker', name: 'Order taker', about: 'Walks to your guests and takes their orders.', look: { animal: 'bunny', fur: 'cream', pattern: '', apron: '#d9607f', hat: 'bow' }, home: { x: 254, y: 146 } },
   { id: 'gather', name: 'Ingredient gatherer', about: 'Brings all the ingredients for an order to the cauldron.', look: { animal: 'fox', fur: '#e8834a', pattern: '', apron: '#5f8f4a', hat: 'leaf' }, home: { x: 150, y: 146 } },
@@ -198,11 +197,11 @@ function handOver(drink) {
   s.job = { drink }; send(s, { x: 392, y: 138 }); return true;
 }
 function showShop() {
-  const open = save.served >= SHOP_OPENS, pays = mode === 'challenge';
-  const why = h => !open ? 'Not open yet' : save.coins < HELPER_COINS ? 'Need ' + (HELPER_COINS - save.coins) + ' more coins' : pays && save.orders < HELPER_ORDERS ? 'Need ' + HELPER_ORDERS + ' order' : '';
+  const open = save.served >= SHOP_OPENS;
+  const why = h => !open ? 'Not open yet' : save.coins < HELPER_COINS ? 'Need ' + (HELPER_COINS - save.coins) + ' more coins' : '';
   popup('Helper shop', [
-    para(open ? 'Hire a helper for ' + HELPER_COINS + ' coins' + (pays ? ' and ' + HELPER_ORDERS + ' order' : '') + '. You pay once and they stay!' : 'Serve ' + SHOP_OPENS + ' guests to open the shop. You have served ' + save.served + '.'),
-    para('You have ' + save.coins + ' coins' + (pays ? ' and ' + save.orders + ' orders' : '') + '.'),
+    para(open ? 'Hire a helper for ' + HELPER_COINS + ' coins. You pay once and they stay!' : 'Serve ' + SHOP_OPENS + ' guests to open the shop. You have served ' + save.served + '.'),
+    para('You have ' + save.coins + ' coins.'),
     ...HELPERS.map(h => {
       const b = button(save.helpers[h.id] ? 'Hired!' : why(h) || 'Hire', () => hire(h), 'main'); b.disabled = !!(save.helpers[h.id] || why(h)); b.setAttribute('aria-label', b.textContent + ' ' + h.name);
       const face = img(drawChar(h.look), 84); face.style.width = '70px';
@@ -210,9 +209,8 @@ function showShop() {
     }), row(button('Close shop', closePop))], { escape: closePop });
 }
 function hire(h) {
-  const pays = mode === 'challenge';
-  if (save.helpers[h.id] || save.served < SHOP_OPENS || save.coins < HELPER_COINS || (pays && save.orders < HELPER_ORDERS)) return;
-  save.coins -= HELPER_COINS; if (pays) save.orders -= HELPER_ORDERS; save.helpers[h.id] = 1; store();
+  if (save.helpers[h.id] || save.served < SHOP_OPENS || save.coins < HELPER_COINS) return;
+  save.coins -= HELPER_COINS; save.helpers[h.id] = 1; store();
   addStaff(h); Sound.fx('good'); sparkle(h.home.x, h.home.y - 30, '#ffe27a', 16); refresh(); showShop();
 }
 
