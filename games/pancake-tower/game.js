@@ -4,13 +4,27 @@
    Sky High: keep stacking all the way up to space. */
 const SKIES = [['#ffb88a', '#ffd9a0', '#fff0c8'], ['#6fc4f0', '#a8e0f4', '#e4f6ec'], ['#4a7fd8', '#7fb4f0', '#cfe4ff'], ['#5a3f94', '#d8608a', '#ffb070'], ['#1a1648', '#3f2f7c', '#8a5aa0'], ['#080818', '#141440', '#2c2468']];
 const PLACES = ['Breakfast time', 'Good morning, birds!', 'Above the clouds', 'Sunset snack', 'Midnight munchies', 'Pancakes in space!'];
-const GUESTS = [{ animal: 'cat', fur: 'grey', pattern: 'tabby' }, { animal: 'cat', fur: 'white', pattern: 'calico' }, { animal: 'cat', fur: 'cream', pattern: 'points' }, { animal: 'wolf', fur: 'silver', scarf: '#e8607a' }, { animal: 'wolf', fur: 'brown' }, { animal: 'fox', fur: '#e8803c', scarf: '#5fa8e8' }, { animal: 'bunny', fur: 'white', hat: 'bow' }, { animal: 'bunny', fur: 'brown' }, { animal: 'bear', fur: 'brown', scarf: '#5fb870' }, { animal: 'deer', fur: '#c08a5a', hat: 'flowers' }];
+const GUESTS = [{ id: 'tabby', name: 'Stripy cat', animal: 'cat', fur: 'grey', pattern: 'tabby' }, { id: 'calico', name: 'Patchwork cat', animal: 'cat', fur: 'white', pattern: 'calico' }, { id: 'points', name: 'Creamy cat', animal: 'cat', fur: 'cream', pattern: 'points' }, { id: 'silverwolf', name: 'Silver wolf', animal: 'wolf', fur: 'silver', scarf: '#e8607a' }, { id: 'brownwolf', name: 'Brown wolf', animal: 'wolf', fur: 'brown' }, { id: 'scarffox', name: 'Scarf fox', animal: 'fox', fur: '#e8803c', scarf: '#5fa8e8' }, { id: 'bowbunny', name: 'Bow bunny', animal: 'bunny', fur: 'white', hat: 'bow' }, { id: 'brownbunny', name: 'Brown bunny', animal: 'bunny', fur: 'brown' }, { id: 'bigbear', name: 'Big bear', animal: 'bear', fur: 'brown', scarf: '#5fb870' }, { id: 'flowerdeer', name: 'Flower deer', animal: 'deer', fur: '#c08a5a', hat: 'flowers' }];
 const FULL = 88;                                 // how wide a perfectly poured café pancake is
 const D = () => Kit.data;
-const has = (list, o) => !o.cost || (D().own || []).includes(o.id);
+// Some kitchens are earned by reaching a café day or a Sky High score
+const bestDay = () => Math.max(day(), D().best.cafe || 0);
+const reached = g => g.day ? bestDay() >= g.day : (D().best.sky || 0) >= g.sky;
+const goalText = g => g.day ? 'Reach café day ' + g.day : 'Score ' + g.sky + ' in Sky High';
+const has = (list, o) => o.goal ? reached(o.goal) : !o.cost || (D().own || []).includes(o.id);
 const mine = list => list.filter(o => has(list, o));
 const wear = () => ({ chef: 'cat', cap: 'chef', apron: 'red', kitchen: 'cottage', plate: 'white', ...D().wear });
 const day = () => D().day || 1;
+const NAME_MAX = 14, cafeName = () => (D().name || '').trim() || 'Syrup Hill';
+// If a save got mixed up, mend only the broken bits so the game can always start
+function mend() {
+  const d = D(), obj = v => v && typeof v === 'object' && !Array.isArray(v), num = v => typeof v === 'number' && isFinite(v);
+  for (const k of ['own', 'met']) if (d[k] != null && !Array.isArray(d[k])) delete d[k];
+  for (const k of ['coins', 'day', 'high']) if (d[k] != null && !num(d[k])) { const n = parseInt(d[k], 10); if (n > 0) d[k] = n; else delete d[k]; }
+  if (d.coins < 0) d.coins = 0; if (d.day != null) d.day = Math.max(1, Math.floor(d.day));
+  if (d.wear != null && !obj(d.wear)) delete d.wear; if (d.name != null) d.name = typeof d.name === 'string' ? d.name.slice(0, NAME_MAX) : '';
+  if (!obj(d.best)) d.best = {}; for (const k of ['cafe', 'sky']) if (d.best[k] != null && !num(d.best[k])) delete d.best[k];
+}
 const coins = n => { D().coins = (D().coins || 0) + n; Kit.put(); };
 const holding = () => Kit.mouse.down || Kit.held[' '] || Kit.held.Enter;
 
@@ -19,13 +33,14 @@ const game = {
   how: 'Tap, or press Space, to drop a pancake. In the café, tap a bowl, hold to pour, then tap to flip when it\'s golden. Arrow keys work too.',
   bestText: (b, id) => id === 'cafe' ? 'Day ' + b : b + ' points',
   modes: [{ id: 'cafe', label: 'Pancake Café', get note() { return 'Start day ' + day(); } }, { id: 'sky', label: 'Sky High', note: 'Stack to space' }],
-  menu: [{ label: 'Pick your chef', go: () => shop('chefs') }, { label: 'Shop', go: () => shop('food') }],
+  menu: [{ label: 'Pick your chef', go: () => shop('chefs') }, { label: 'Shop', go: () => shop('food') }, { label: 'My café', go: () => myCafe() }],
   colors: { deep: '#3c2232', panel: '#5a3344', line: '#a0604f', accent: '#ffd27a' },
   music: { step: .19, busy: .55, drum: true, lead: 'square', chords: [[48, 60, 64, 67], [53, 60, 65, 69], [45, 57, 60, 64], [43, 59, 62, 67]], scale: [72, 74, 76, 79, 81, 84] },
   icon(p) { sky(p, ['#6fc4f0', '#ffe8c0'], 0, 42, 42); p.flat(21, 38, 19, 3, '#ffffff'); ['plain', 'choco', 'plain', 'pink'].forEach((f, i) => { const w = [30, 34, 28, 32][i]; cake(21 - w / 2 + i % 2, 23 - i * 5.5, w, f, false, p.g); }); p.rect(17, 2, 9, 5, '#ffe98a').rect(17, 2, 9, 2, '#fff6c8'); p.rect(28, 7, 3, 10, '#a8531a'); },
 
   /* ───────── Starting ───────── */
   init(mode) {
+    mend();
     const cafe = mode === 'cafe', w = tall() ? 120 : 150;
     S = { cafe, hearts: 3, stack: [], tops: [], deco: [], bits: [], cam: 0, hit: 0, combo: 0, perfect: 0, happy: 0, sel: 0, item: null, drop: null, wear: wear(), flavors: mine(FLAVORS), toppings: mine(TOPPINGS), brush: 0 };
     S.slots = this.slots();
@@ -70,7 +85,7 @@ const game = {
   },
   pay() {
     const fancy = f => (f === 'rainbow' ? 2 : ['pink', 'green'].includes(f) ? 1 : 0); let n = S.order.reduce((a, f) => a + 2 + fancy(f), 0) + S.want.length + S.gold * 5 + (S.wait > S.most * .5 ? 2 : 0) + (S.deco.length ? 1 : 0) + Math.floor(S.perfect / 2);
-    const [gx, gy] = this.at().guest; coins(n); S.earned += n; S.served++; Kit.score += n; Sound.fx('buy'); Kit.float(gx, gy - 46, '+' + n + ' coins'); Kit.burst(gx, gy, 22, ['#ffd84f', '#fff6c8', '#ff9ec0'], { up: 40 }); this.goodbye('happy');
+    const [gx, gy] = this.at().guest; if (!(D().met || []).includes(S.guest.id)) D().met = [...(D().met || []), S.guest.id]; coins(n); S.earned += n; S.served++; Kit.score += n; Sound.fx('buy'); Kit.float(gx, gy - 46, '+' + n + ' coins'); Kit.burst(gx, gy, 22, ['#ffd84f', '#fff6c8', '#ff9ec0'], { up: 40 }); this.goodbye('happy');
   },
   cheer() { const c = find(CHEFS, S.wear.chef).cheer; Sound.fx(c); S.happy = Math.max(S.happy, .9); },
   dayDone() {
@@ -148,9 +163,9 @@ const game = {
     S.w = r - l; this.nextSky(); const w = Math.min(5, Math.floor(S.stack.length / 12)); if (w > S.world) { S.world = w; Kit.float(W / 2, 60, PLACES[w], '#fff'); Sound.fx('win'); }
   },
   towerDone() { S.item = null; if (S.stack.length < 4) return this.finish(); S.ph = 'deco'; S.brush = S.sel = S.slots.findIndex(s => s.k === 't'); },
-  finish() { const n = Math.floor(Kit.score / 10); S.coins = n; if (n) coins(n); S.ph = 'end'; Kit.over(S.stack.length > 30 ? 'What a tower!' : 'Yummy tower!'); },
+  finish() { const n = Math.floor(Kit.score / 10); S.coins = n; S.found = KITCHENS.find(k => k.goal && k.goal.sky && (D().best.sky || 0) < k.goal.sky && Kit.score >= k.goal.sky); D().high = Math.max(D().high || 0, S.world); Kit.put(); if (n) coins(n); S.ph = 'end'; Kit.over(S.stack.length > 30 ? 'What a tower!' : 'Yummy tower!'); },
   result: () => S.cafe ? day() : Kit.score,
-  overNote: () => S.cafe ? 'You keep all your coins! Try day ' + day() + ' again with 3 new hearts.' : 'You stacked ' + (S.stack.length - 1) + ' pancakes and earned ' + (S.coins || 0) + ' coins for your score.',
+  overNote: () => S.cafe ? 'You keep all your coins! Try day ' + day() + ' again with 3 new hearts.' : 'You stacked ' + (S.stack.length - 1) + ' pancakes and earned ' + (S.coins || 0) + ' coins for your score.' + (S.found ? ' New kitchen: ' + S.found.name + '! Find it in the shop.' : ''),
 
   step(dt) {
     const A = this.at(); S.t = (S.t || 0) + dt; S.happy = Math.max(0, S.happy - dt);
@@ -182,6 +197,11 @@ const game = {
     for (const t of S.tops) topping(t.id, t.x, this.y(t.i) + (S.cafe || t.i === n - 1 ? 2 : 17)); for (const o of S.deco) topping(o.id, o.x, o.y + S.cam + 9);
     for (const b of S.bits) { G.save(); G.translate(b.x + b.w / 2, b.y + CH / 2); G.rotate(b.r); if (b.top) topping(b.top, 0, 8); else cake(-b.w / 2, -CH / 2, b.w, b.f, b.gold); G.restore(); }
     const it = S.item; if (it && Kit.state !== 'over') { const y = this.y(n) - 12 + (S.drop || 0), c = Kit.state === 'title' ? W / 2 + Math.sin(T) * 60 : it.c; if (it.gold) glow(c, y + 7, 50, '#ffd23c', .4 + Math.sin(T * 6) * .15); if (it.top) topping(it.top, c, y + CH + 1); else cake(c - it.w / 2, y, it.w, it.f, it.gold); }
+  },
+  sign() {                                       // a wooden sign with the café's name
+    const [x, y] = tall() ? [198, 207] : [404, 184], s = cafeName(); G.font = "8px 'Press Start 2P', monospace"; const w = Math.min(128, Math.ceil(G.measureText(s).width) + 16);
+    box(x - w / 2 - 1, y - 10, w + 2, 20, '#4a2a24'); box(x - w / 2, y - 9, w, 18, '#c98a56'); box(x - w / 2, y - 9, w, 2, '#ecb884'); box(x - w / 2, y + 7, w, 2, '#9a6038');
+    label(s, x, y + 1, '#fff6d8');
   },
   hearts() { for (let i = 0; i < 3; i++) { G.globalAlpha = i < S.hearts ? 1 : .25; G.drawImage(icon('heart'), 5 + i * 21, tall() ? 24 : 5); } G.globalAlpha = 1; },
   hint(s) { if (s && Kit.state === 'play') label(s, tall() ? W / 2 : 230, 13, '#fff6d8'); },
@@ -219,7 +239,7 @@ const game = {
     spr(drawChar(S.guest, go > 0 ? S.ph === 'enter' ? 'left' : 'right' : 'front', walk, S.mood === 'happy' || S.ph === 'deco' ? 'happy' : T % 4 < .15 ? 'blink' : ''), A.guest[0] + go * 110, A.guest[1] - hop);
     spr(chefArt(S.wear, S.happy > 0 ? 'happy' : (T + 2) % 5 < .15 ? 'blink' : ''), A.chef[0], A.chef[1] + bob - (S.happy > 0 ? Math.abs(Math.sin(T * 10)) * 5 : 0));
     G.drawImage(art('counter' + K.id, W, H - A.counter, (p, r) => { paintTable(p, r, K, W, H - A.counter); cloth(p, K, A.plate - 70, A.base - A.counter - 10, 140, 20); }), 0, A.counter);
-    this.pan(); spr(plateArt(S.wear.plate), A.plate, A.base + 3); if (Kit.state === 'title') return;
+    this.sign(); this.pan(); spr(plateArt(S.wear.plate), A.plate, A.base + 3); if (Kit.state === 'title') return;
     if (!['enter', 'leave', 'end', 'deco'].includes(S.ph)) this.ticket(); if (S.ph === 'leave' && !S.mood) label('...', A.guest[0] + go * 110, A.guest[1] - 42);
     this.tower(); this.tray(); this.hearts();
     const n = S.slots[S.sel]; this.hint({ enter: 'A guest is coming!', pick: S.first > S.served ? this.need() === 'bell' ? 'Tap the bell!' : S.stack.length < S.order.length ? 'Tap a bowl' : 'Tap a topping' : n ? n.name : '', pour: 'Hold to fill the ring', cook: S.batter && S.batter.done >= .5 ? 'Flip it now!' : 'Wait for golden...', drop: 'Tap to drop!', deco: 'Decorate, then tap the bell' }[S.ph]);
@@ -233,6 +253,7 @@ const game = {
       G.drawImage(art('table' + K.id, W, 200, (p, r) => { paintTable(p, r, K, W, 200); cloth(p, K, 0, 14, W, 20); }), 0, y + 5); spr(plateArt(S.wear.plate), W / 2, y + 3, { sx: S.big / 104 });
     }
     this.tower(); if (Kit.state === 'title') return; this.hearts(); if (S.ph === 'deco') { this.tray(); this.hint('Decorate, then tap the bell'); }
+    else if (!D().best.sky && S.ph === 'drop' && S.stack.length < 5) this.hint(S.stack.length < 3 ? 'Tap to drop!' : 'Line it up, then tap!');   // only until your first score
   },
 };
 
@@ -248,16 +269,33 @@ function shop(tab, back) {
   back = back || (Kit.state === 'over' || Kit.state === 'title' ? () => Kit.toTitle() : null); Kit.state = 'popup';
   const m = $('menu'), money = D().coins || 0, again = () => { const y = m.scrollTop; shop(tab, back); m.scrollTop = y; };
   const row = ([slot, list, paint]) => list.map(o => {
-    const own = has(list, o), on = own && slot && wear()[slot] === o.id, b = el('button', { disabled: on || own && !slot || !own && money < o.cost }, on ? 'Using' : own ? slot ? 'Use' : 'Yours' : o.cost + ' coins');
+    const own = has(list, o), on = own && slot && wear()[slot] === o.id, b = el('button', { disabled: on || own && !slot || !own && (!!o.goal || money < o.cost) }, on ? 'Using' : own ? slot ? 'Use' : 'Yours' : o.goal ? 'Locked' : o.cost + ' coins');
     b.setAttribute('aria-label', o.name + ', ' + b.textContent); b.onclick = () => { if (!own) { D().own = [...(D().own || []), o.id]; D().coins = money - o.cost; Sound.fx('buy'); } else Sound.fx('click'); if (slot) D().wear = { ...wear(), [slot]: o.id }; Kit.put(); again(); };
-    const c = paint(o); return el('div', { className: 'item' }, pic(c, Math.min(84, c.width * 1.5)), el('div', {}, el('b', {}, o.name), !own && money < o.cost ? 'Need ' + (o.cost - money) + ' more' : ''), b);
+    const c = paint(o); return el('div', { className: 'item' }, pic(c, Math.min(84, c.width * 1.5)), el('div', {}, el('b', {}, o.name), !own && o.goal ? goalText(o.goal) : !own && money < o.cost ? 'Need ' + (o.cost - money) + ' more' : ''), b);
   });
   Kit.menu(el('h1', {}, 'Pancake Shop'), el('p', {}, 'You have ' + money + ' coins'), el('div', { className: 'row' }, ...Object.entries(TABS).map(([k, t]) => { const b = el('button', { className: k === tab ? 'main' : '', onclick: () => { Sound.fx('click'); shop(k, back); } }, t[0]); b.setAttribute('aria-pressed', k === tab); return b; })),
     el('div', { className: 'list' }, ...TABS[tab][1].flatMap(row)), el('button', { onclick: () => { Sound.fx('click'); back(); } }, 'Done'));
 }
+/* ───────── My café: name it, and see what you have and don't have yet ───────── */
+function myCafe() {
+  Kit.state = 'popup'; const met = D().met || [], high = D().high ?? (D().best.sky ? 0 : -1);
+  const skyPic = i => thumb(60, 40, p => { sky(p, SKIES[i], 0, 40, 60); if (i > 3) stars(p, seeded(4), 14, 40, 60); });
+  const items = tab => TABS[tab][1].flatMap(([, list, paint]) => list.filter(o => o.id !== 'none').map(o => ({ name: o.name, art: paint(o), got: has(list, o), how: o.goal ? goalText(o.goal) : o.cost + ' coins in the shop' })));
+  const parts = [...Object.keys(TABS).map(k => [TABS[k][0], items(k)]),
+    ['Happy guests', GUESTS.map(o => ({ name: o.name, art: drawChar(o), got: met.includes(o.id), how: 'Serve one in the café' }))],
+    ['Sky High places', PLACES.map((name, i) => ({ name, art: skyPic(i), got: i <= high, how: i ? 'Stack ' + (i * 12 - 1) + ' pancakes' : 'Play Sky High' }))]];
+  const all = parts.flatMap(p => p[1]), count = l => l.filter(o => o.got).length + ' of ' + l.length;
+  const input = el('input', { type: 'text', id: 'cafeName', maxLength: NAME_MAX, value: D().name || '', placeholder: 'Syrup Hill', autocomplete: 'off', spellcheck: false });
+  input.oninput = () => { D().name = input.value.slice(0, NAME_MAX); Kit.put(); }; input.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') input.blur(); };   // typing never reaches the game
+  const done = () => el('button', { onclick: () => { Sound.fx('click'); Kit.toTitle(); } }, 'Done');
+  Kit.menu(el('h1', {}, 'My Café'), el('label', { htmlFor: 'cafeName' }, 'Name your café, if you want to'), input, el('p', { className: 'note' }, 'Use a made-up name, not your real one.'),
+    el('p', { className: 'big' }, count(all) + ' found'), done(),
+    ...parts.flatMap(([title, list]) => [el('h2', {}, title + ': ' + count(list)), el('div', { className: 'book' }, ...list.map(o => el('div', { className: o.got ? 'got' : 'not' }, pic(o.art, Math.min(66, o.art.width * 1.5)), el('b', {}, o.name), el('span', {}, o.got ? 'Got it!' : o.how))))]), done());
+}
 function dayPage(d, served, earned) {
+  const found = KITCHENS.find(k => k.goal && k.goal.day === d + 1);
   const next = el('button', { className: 'main', onclick: () => Kit.play('cafe') }, 'Start day ' + (d + 1));
-  Kit.menu(pic(chefArt(wear(), 'happy'), 84), el('h1', {}, 'Day ' + d + ' is done!'), el('p', { className: 'big' }, '+' + earned + ' coins'), el('p', {}, 'You served ' + served + (served === 1 ? ' happy guest' : ' happy guests') + '. You have ' + (D().coins || 0) + ' coins to spend.'),
+  Kit.menu(pic(chefArt(wear(), 'happy'), 84), el('h1', {}, 'Day ' + d + ' is done!'), el('p', { className: 'big' }, '+' + earned + ' coins'), el('p', {}, 'You served ' + served + (served === 1 ? ' happy guest' : ' happy guests') + '. You have ' + (D().coins || 0) + ' coins to spend.'), found ? el('p', {}, 'New kitchen: ' + found.name + '! Find it in the shop.') : null,
     el('div', { className: 'row' }, next, el('button', { onclick: () => shop('food', () => dayPage(d, served, earned)) }, 'Visit the shop'), el('button', { onclick: () => Kit.toTitle() }, 'Back to title')));
 }
 Kit.run(game);

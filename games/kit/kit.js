@@ -91,6 +91,7 @@ const Kit = {
   run(game) {
     this.game = game; this.modes = game.modes || [{ id: 'play', label: 'Play' }]; this.key = 'cozy-game-' + game.id; this.mode = this.modes[0].id;
     try { this.data = { best: {}, ...JSON.parse(localStorage.getItem(this.key) || '{}') }; Sound.on = { ...Sound.on, ...JSON.parse(localStorage.getItem('cozy-game-sound') || '{}') }; } catch (e) { /* start fresh */ }
+    if (!this.data.best || typeof this.data.best !== 'object') this.data.best = {};   // a broken save must not stop the game
     for (const [k, v] of Object.entries(game.colors || {})) document.documentElement.style.setProperty('--' + k, v);
     Sound.song = game.music; Sound.place = game.place || '';
     const tool = (name, k, fn) => { const b = el('button', { title: name, ariaLabel: name, onclick: () => { Sound.start(); fn(b); } }, pic(icon(k), 28)); return b; };

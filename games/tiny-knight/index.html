@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tiny Knight - Cozy Coding Club</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Gear boxes need room for their buttons */
+.list { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.item button { white-space: nowrap; flex: none; }
+/* Pages with lists get a darker back so the words are easy to read */
+#menu:has(.sub) { background: color-mix(in srgb, var(--deep) 90%, transparent); }
+.sub { color: var(--accent); }
+</style>
+</head>
+<body>
+<!-- The shared game kit comes first, then the game itself -->
+<script src="../kit/art.js"></script>
+<script src="../kit/sound.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="castle.js"></script>
+<script src="paint.js"></script>
+<script src="bugs.js"></script>
+<script src="game.js"></script>
+<script src="screen.js"></script>
+</body>
+</html>

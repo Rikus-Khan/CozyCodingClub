@@ -11,6 +11,19 @@
 /* The shop needs wider boxes so the buttons fit */
 .list { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
 .item button { white-space: nowrap; flex: none; }
+/* My café: the name box and the page of things you have and don't have yet */
+label { font-size: 24px; }
+input { font: 26px var(--body); width: min(280px, 100%); min-height: 46px; padding: 6px 12px; text-align: center; color: var(--text); background: var(--deep); border: 3px solid var(--line); }
+input::placeholder { color: var(--soft); }
+#menu .note { font-size: 20px; }
+h2 { font: 15px/1.5 var(--pixel); color: var(--accent); margin-top: 12px; padding: 5px 12px; background: var(--panel); }
+.book { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; width: min(760px, 100%); }
+.book > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding: 8px 4px; background: var(--panel); border: 3px solid var(--line); font-size: 19px; line-height: 1.05; }
+.book .got { border-color: var(--accent); }
+.book .not { background: var(--deep); border-style: dashed; }
+.book .not .pic { filter: brightness(.4); }
+#menu .book .pic { display: block; margin: auto; }
+.book b { font-weight: normal; font-size: 21px; color: var(--accent); }
 </style>
 </head>
 <body>

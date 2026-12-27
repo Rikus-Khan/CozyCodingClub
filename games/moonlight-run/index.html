@@ -7,6 +7,19 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Little extras for the pages about wolves, shops and places */
+.on { border-color: var(--accent) !important; }
+.item button { white-space: nowrap; flex: none; }
+.item .pic, .swatch .pic { flex: none; }
+.no .pic { filter: brightness(.3); }
+.swatch { display: flex; flex-direction: column; align-items: center; justify-content: end; gap: 4px; padding: 7px 10px; min-width: 84px; font-size: 20px; }
+h2 { font: 12px/1.6 var(--pixel); color: var(--accent); margin-top: 6px; }
+.stars { display: inline-flex; gap: 3px; vertical-align: middle; } .stars .dim { opacity: .25; filter: grayscale(1); }
+.goals { display: grid; gap: 3px; } .goals span { display: flex; align-items: center; justify-content: center; gap: 8px; } .goals .dim { opacity: .55; }
+.names { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; } .names label { display: grid; gap: 4px; }
+input { font: 24px var(--body); color: var(--text); background: var(--deep); border: 3px solid var(--line); padding: 7px 10px; width: 210px; text-align: center; }
+</style>
 </head>
 <body>
 <!-- The shared game kit comes first, then the game itself -->

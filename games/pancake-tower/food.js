@@ -31,6 +31,10 @@ const KITCHENS = [
   { id: 'beach', name: 'Beach hut', cost: 40, wall: ['#a8e0e8', '#c4eef0'], trim: '#e8c890', wood: '#c89a64', cloth: ['#6fc0dc', '#f4fcff'], view: 'sea', drape: '#ffd27a' },
   { id: 'cabin', name: 'Snowy cabin', cost: 40, wall: ['#9a6844', '#8a5a3a'], logs: true, trim: '#6b4030', wood: '#7a4a30', cloth: ['#c84a50', '#f4e8dc'], view: 'snow', drape: '#c84a50' },
   { id: 'space', name: 'Space station', cost: 80, wall: ['#5a608c', '#666c9c'], trim: '#a8b4e0', wood: '#4c5280', cloth: ['#7fe0d8', '#3c4270'], view: 'space', drape: '#9a7fe0' },
+  // These are earned by playing, not bought. goal says how.
+  { id: 'treehouse', name: 'Treehouse', cost: 0, goal: { day: 5 }, wall: ['#b88a58', '#c69a66'], trim: '#6f9a4a', wood: '#8a5f3a', cloth: ['#8cc870', '#f6fae4'], view: 'leaves', drape: '#7fbf60' },
+  { id: 'candy', name: 'Candy house', cost: 0, goal: { day: 10 }, wall: ['#ffc4dc', '#fff0f6'], trim: '#e86a94', wood: '#8a4a3a', cloth: ['#a0e4d8', '#fffafc'], view: 'candy', drape: '#8fdccc' },
+  { id: 'cloud', name: 'Cloud castle', cost: 0, goal: { sky: 80 }, wall: ['#c8d4fa', '#d8e2ff'], trim: '#f0c860', wood: '#8f98d0', cloth: ['#ffe9a8', '#ffffff'], view: 'clouds', drape: '#fff4d0' },
 ];
 const PLATES = [{ id: 'white', name: 'White plate', cost: 0, c: ['#b8cce8', '#ffffff', '#dfeaf8'] }, { id: 'rose', name: 'Rosy plate', cost: 10, c: ['#d87a98', '#ffc4d8', '#ffe0ea'] }, { id: 'ocean', name: 'Ocean plate', cost: 15, c: ['#3c78b0', '#78c0e8', '#a8dcf4'] }, { id: 'golden', name: 'Golden plate', cost: 35, c: ['#b8802c', '#ffd45e', '#fff0a8'] }];
 const find = (list, id) => list.find(o => o.id === id) || list[0];
@@ -81,12 +85,18 @@ function paintView(p, r, v, w, h) {              // what you see through the win
   if (v === 'hills') { p.ball(w * .25, h, w * .3, h * .35, '#7fc47a').ball(w * .75, h, w * .35, h * .45, '#6fb46a'); p.ball(w * .7, h * .25, 6, 6, '#ffe48a', .8); }
   if (v === 'sea') { p.rect(0, h * .55, w, h * .5, '#3c9cc8'); for (let i = 0; i < 16; i++) p.rect(r() * w, h * (.58 + r() * .3), 5, 1, '#a8e4f4'); p.rect(0, h * .85, w, h * .2, '#f4dca0'); p.poly([[w * .6, h * .3], [w * .6, h * .55], [w * .8, h * .55]], '#fff8ee').rect(w * .54, h * .56, w * .28, 3, '#c85a50'); }
   if (v === 'snow') { p.rect(0, h * .8, w, h, '#f4f8ff'); for (const [x, s] of [[.2, 34], [.5, 24], [.8, 38]]) pine(p, w * x, h * .88, s, '#4a7a6a', true); for (let i = 0; i < 26; i++) p.dot(r() * w, r() * h, '#ffffff'); }
+  if (v === 'leaves') { for (const [x, y, s, c] of [[.1, .9, 20, '#5fa650'], [.5, 1, 22, '#6fb85c'], [.92, .85, 20, '#5fa650'], [.05, .15, 13, '#7fc86a'], [.95, .1, 14, '#7fc86a']]) p.ball(w * x, h * y, s, s * .8, c, .4); p.rect(w * .5, h * .4, 22, 3, '#7a5236'); p.ball(w * .62, h * .33, 5, 4, '#5fa8e8', .4); p.dot(w * .65, h * .31, '#241628'); p.rect(w * .68, h * .34, 3, 1, '#ffb03c'); }
+  if (v === 'candy') { p.ball(w * .2, h, w * .32, h * .3, '#ffb0d0').ball(w * .8, h, w * .36, h * .38, '#b8ecd8'); for (const [x, y, c] of [[.25, .45, '#ff7a9c'], [.72, .35, '#9a80f0']]) { p.rect(w * x - 1, h * y, 3, h * .4, '#ffffff'); p.ball(w * x, h * y, 9, 9, c, .3); p.flat(w * x, h * y, 5, 5, '#fff0f6'); p.flat(w * x, h * y, 3, 3, c); } }
+  if (v === 'clouds') { for (const [x, y, s] of [[.15, .35, 9], [.3, .3, 12], [.72, .55, 10], [.86, .5, 13], [.1, .98, 17], [.4, 1, 20], [.75, 1, 18]]) p.ball(w * x, h * y, s, s * .65, '#ffffff', .7); ['#ff8a9a', '#ffc070', '#fff08a', '#9ae0a0', '#90c4f8'].forEach((c, i) => { for (let a = Math.PI; a < TAU; a += .02) p.rect(w * .55 + Math.cos(a) * (28 - i * 2), h * .75 + Math.sin(a) * (28 - i * 2), 2, 2, c); }); }
 }
 // The wall behind the counter, with a window in the middle and shelves
 function paintWall(p, r, k, w, h) {
   if (k.logs) for (let y = 0; y < h; y += 14) p.rect(0, y, w, 14, k.wall[y / 14 % 2]).rect(0, y + 13, w, 1, '#5a3828').rect(0, y, w, 1, '#b07c54');
   else for (let x = 0; x < w; x += 24) p.rect(x, 0, 12, h, k.wall[0]).rect(x + 12, 0, 12, h, k.wall[1]);
   if (k.id === 'space') for (let x = 6; x < w; x += 48) for (let y = 8; y < h; y += 40) p.rect(x, y, 2, 2, '#a8b4e0').rect(x + 34, y, 2, 2, '#a8b4e0');
+  if (k.id === 'treehouse') for (let x = 4; x < w; x += 13) { const y = r() * 9; p.rect(x, 0, 1, y + 4, '#4f8a40'); leafShape(p, x, y + 2, 1, 1.2, x % 2 ? '#6fb85c' : '#8ccc70'); }
+  if (k.id === 'candy') for (let x = 0; x < w; x += 16) p.ball(x + 8, 0, 8, 8, x % 32 ? '#fff6fa' : '#ff8fb4', .4);
+  if (k.id === 'cloud') for (let i = 0; i < w * h / 1100; i++) { const x = r() * w, y = r() * h; p.rect(x - 1, y, 3, 1, '#fff4c0').rect(x, y - 1, 1, 3, '#fff4c0'); }
   p.rect(0, h - 5, w, 5, k.trim);
   const X = Math.round(w / 2) - 46, Y = Math.max(8, Math.round(h * .5) - 42), v = new Px(84, 64); paintView(v, r, k.view, 84, 64);
   p.rect(X - 1, Y - 1, 94, 74, '#4a3040').rect(X, Y, 92, 72, '#fff4e4'); p.g.drawImage(v.c, X + 4, Y + 4); p.rect(X + 44, Y, 4, 72, '#fff4e4').rect(X - 4, Y + 69, 100, 6, k.trim);

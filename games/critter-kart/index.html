@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Critter Kart - Cozy Coding Club</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Little extras for the driver cards and the results table */
+.list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+.item button { white-space: nowrap; flex: none; }
+.bars { display: grid; grid-template-columns: auto 1fr; gap: 1px 8px; align-items: center; font-size: 19px; }
+.bars i { height: 9px; background: linear-gradient(90deg, var(--accent) var(--n), var(--deep) var(--n)); border: 1px solid var(--line); }
+.places { display: grid; gap: 4px; width: min(330px, 86vw); margin: 0 auto; text-align: left; }
+.places span { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 2px solid var(--line); padding: 1px 10px; font-size: 22px; }
+.places span.me { border-color: var(--accent); color: var(--accent); }
+.places b { font-weight: normal; margin-left: auto; }
+.on { border-color: var(--accent) !important; }
+</style>
+</head>
+<body>
+<!-- The shared game kit comes first, then the game itself -->
+<script src="../kit/art.js"></script>
+<script src="../kit/sound.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="track.js"></script>
+<script src="karts.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

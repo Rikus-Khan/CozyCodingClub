@@ -18,7 +18,7 @@ body { background: var(--deep); color: var(--text); font: 22px/1.25 var(--body);
 canvas#world { display: block; image-rendering: pixelated; touch-action: none; outline: none; cursor: pointer; }
 #menu { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 12px; padding: 14px; overflow: auto; text-align: center; background: color-mix(in srgb, var(--deep) 62%, transparent); }
 #menu[hidden] { display: none; }
-h1 { font: clamp(20px, 5vw, 38px)/1.3 var(--pixel); color: var(--accent); text-shadow: 0 4px 0 #0008, 0 0 24px #0006; text-wrap: balance; }
+h1 { font: clamp(20px, 5vw, 38px)/1.3 var(--pixel); color: var(--accent); text-shadow: 0 4px 0 #0008, 0 0 24px #0006; text-wrap: balance; font-variant-ligatures: none; }
 #menu p { max-width: 46ch; text-shadow: 0 2px 0 var(--deep); font-size: 24px; }
 #menu .how { color: var(--text); font-size: 21px; background: var(--panel); border: 2px solid var(--line); padding: 8px 14px; text-shadow: none; }
 #menu .big { font: 22px/1.4 var(--pixel); color: #fff; }
@@ -31,7 +31,7 @@ button.main:hover:not(:disabled) { background: #fff; }
 button:disabled { opacity: .55; cursor: default; }
 button small { display: block; font-size: 19px; opacity: .85; margin-top: 3px; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; width: min(720px, 100%); }
+.list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; width: min(720px, 100%); }
 .item { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--panel); border: 3px solid var(--line); padding: 10px; }
 .item > div { flex: 1; } .item b { font-weight: normal; color: var(--accent); display: block; font-size: 24px; } .item.no { opacity: .6; }
 .grid { display: grid; gap: 3px; width: min(760px, 100%); }

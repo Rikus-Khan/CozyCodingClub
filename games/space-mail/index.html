@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Space Mail - Cozy Coding Club</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* The shop needs wider boxes so the buttons fit */
+.list { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.item button { white-space: nowrap; flex: none; }
+/* Pages with lots on them get a darker back, and letters never squish together */
+#menu:has(.list), #menu:has(.album) { background: color-mix(in srgb, var(--deep) 93%, transparent); }
+body, h1, button { font-variant-ligatures: none; }
+/* The letter you read after a delivery */
+.letter { display: flex; align-items: center; gap: 16px; width: min(560px, 100%); padding: 14px 18px; background: #fff6e6; color: #4a2f52; border: 4px solid #e8b8c8; text-align: left; box-shadow: 0 5px 0 #0007; }
+.letter img { flex: none; }
+#menu .letter p { text-shadow: none; font-size: 24px; } #menu .letter b { font-weight: normal; color: #b8386a; }
+.stars { display: flex; gap: 8px; } .stars .off { filter: grayscale(1) brightness(.55); }
+/* The stamp album */
+.album { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px 8px; width: min(640px, 100%); }
+.album div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 19px; line-height: 1; }
+.album .no img { filter: brightness(0) opacity(.35); }
+.blank { width: 66px; height: 78px; border: 3px dashed var(--line); display: grid; place-items: center; color: var(--soft); font-size: 26px; }
+@media (min-width: 640px) { .album { grid-template-columns: repeat(5, 1fr); } }
+@media (max-height: 480px) { .letter .pic { display: block !important; } .stars .pic { display: block !important; width: 30px; height: auto; } }
+</style>
+</head>
+<body>
+<!-- The shared game kit comes first, then the game itself -->
+<script src="../kit/art.js"></script>
+<script src="../kit/sound.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="levels.js"></script>
+<script src="space.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
