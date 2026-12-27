@@ -22,8 +22,14 @@
   img { image-rendering: pixelated; display: block; }
 
   /* Top bar */
-  #hud { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; padding: 6px 12px; background: var(--bark); border-bottom: 4px solid var(--wood); }
-  .stat { display: flex; align-items: center; gap: 6px; font-size: 24px; white-space: nowrap; }
+  #hud { display: flex; align-items: center; gap: 6px 11px; flex-wrap: wrap; padding: 6px 12px; background: var(--bark); border-bottom: 4px solid var(--wood); }
+  .stat { display: flex; align-items: center; gap: 4px; font-size: 23px; white-space: nowrap; }
+  .stat small { font-size: 19px; color: #a9e394; }
+  button.stat { background: none; border: 0; box-shadow: none; padding: 0; color: var(--paper); min-height: 32px; } button.stat:hover { background: #57394c; } .stat.ok { color: #a9e394; }
+  #tools .ready { border-color: var(--gold); background: #8a6a2a; } #tools .ready::before { content: ''; position: absolute; right: -5px; top: -5px; width: 12px; height: 12px; background: var(--leaf); border: 2px solid var(--bark); }
+  .needs { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; font-size: 21px; } .need, .earns { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .earns { white-space: normal; } .need.ok, .earns { color: #35662c; }
+  .goods { width: 70px; display: grid; place-items: center; flex: none; }
   #tools { margin-left: auto; display: flex; gap: 6px; }
   #tools button { padding: 4px; width: 44px; display: grid; place-items: center; box-shadow: none; background: #57394c; border-color: #7a5464; position: relative; }
   #tools button[aria-pressed="false"] img { opacity: .35; }
@@ -69,7 +75,7 @@
   dialog h2 { font: 17px/1.5 var(--pixel); color: #6b2f52; margin-bottom: 8px; text-align: center; }
   dialog p { text-align: center; margin: 6px 0; }
   dialog .row { margin-top: 12px; }
-  #panel { display: block; margin: 8px auto; image-rendering: pixelated; touch-action: none; cursor: pointer; border: 4px solid var(--wood); width: min(576px, calc(100vw - 60px), max(256px, calc((100dvh - 230px) * 1.6)));  }
+  #panel { display: block; margin: 8px auto; image-rendering: pixelated; touch-action: none; cursor: pointer; border: 4px solid var(--wood); width: min(576px, calc(100vw - 60px), max(256px, calc((100dvh - 230px) * 1.6))); }
   dialog p:has(+ #panel) { min-height: 3.2em; }   /* room for two lines, so the picture never moves when the message changes */
   @media (max-width: 360px) { dialog p:has(+ #panel) { min-height: 4.8em; } }
   .pick { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 96px; }
@@ -81,15 +87,24 @@
   #potionName::placeholder { color: #8a7078; }
   .recipe button { margin-top: 6px; padding: 4px 12px; font-size: 20px; }
   .big-steps span { flex-wrap: wrap; }
+  .place { width: 270px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; font-size: 24px; } .place img { max-width: 100%; }
   .card { width: 270px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; font-size: 22px; text-align: center; border: 3px solid var(--wood); background: #f3dfb4; }
   .card.have { background: #d9f0c4; border-color: var(--moss); }
   .card b { font-size: 26px; font-weight: normal; color: #6b2f52; }
   .card .view { position: relative; width: 240px; max-width: 100%; aspect-ratio: 16 / 9; background: #3a2538; display: grid; place-items: center; }
   .card .view img { max-width: 100%; }
-  .card.locked .view > img:first-child:not(:last-child) { filter: brightness(.35); }
+  .card.locked .view > img:first-child:not(:last-child) { filter: brightness(.6) saturate(.7); }
   .card.locked .view > img:last-child { position: absolute; right: 8px; bottom: 8px; }
-  .mystery { font: 44px var(--pixel); color: #8a6f88; }
-  .recipe h3 { font: 26px var(--body); color: #6b2f52; }
+  /* The travel map */
+  dialog.wide { width: 940px; max-width: calc(100vw - 16px); }
+  .map { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 14px; margin-top: 10px; }
+  .map .place { width: auto; justify-content: flex-start; } .map .place button { margin-top: auto; width: 100%; }
+  .card.locked { background: #e2d2b4; } .card .view { overflow: hidden; aspect-ratio: 20 / 9; } .card .view > img:first-child { width: 100%; height: 100%; object-fit: cover; } .map .view { width: 100%; }
+  .sale { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-3deg); padding: 8px 14px; font: 14px/1.5 var(--pixel); text-align: center; white-space: nowrap; color: #fff6df; background: #b8443f; border: 4px solid #6b4334; box-shadow: 0 0 0 2px #2a1d38; } .sale b { display: flex; justify-content: center; align-items: center; gap: 6px; color: #ffe27a; }
+  .lot { position: relative; display: inline-block; } .sold { display: block; margin: 8px auto; width: min(480px, 100%); image-rendering: pixelated; border: 4px solid var(--wood); } dialog h3 { text-align: center; }
+  .stop { position: absolute; left: 0; top: 0; min-width: 32px; padding: 6px 8px; font: 14px var(--pixel); color: var(--ink); background: var(--gold); }
+  .track { width: 100%; height: 12px; background: var(--paper); border: 2px solid var(--wood); } .track i { display: block; height: 100%; background: #5fa04e; }
+  .recipe h3 { text-align: left; font: 26px var(--body); color: #6b2f52; }
   .recipe .steps, .big-steps { display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .recipe .steps span, .big-steps span { display: inline-flex; align-items: center; gap: 4px; }
   .helper > div { flex: 1; } .helper button { flex: none; min-width: 84px; font-size: 21px; } button:disabled { background: #dccba6; color: #5d4757; cursor: default; box-shadow: none; }
@@ -101,13 +116,15 @@
   .chips button { padding: 4px 9px; min-width: 44px; box-shadow: none; }
   .chips button[aria-pressed="true"] { background: var(--gold); outline: 3px solid #6b2f52; }
   @media (max-width: 560px) { .helper { flex-wrap: wrap; } .helper > div { flex: 1 1 60%; } .helper button { width: 100%; } #maker { grid-template-columns: 1fr; justify-items: center; } #maker canvas { width: 112px; height: 136px; } .stat { font-size: 21px; } #hud { gap: 4px 12px; } #carry { min-width: 84px; max-width: 160px; } }
-  @media (max-height: 480px) { h1 img { height: 36vh; } #title p { display: none; } #title .mode { padding: 6px; } #hud { padding: 1px 10px; flex-wrap: nowrap; } #bar { min-height: 62px; padding: 3px 10px; } .ticket { padding: 1px 8px; } h1 { font-size: 22px; } #title { gap: 6px; justify-content: safe center; } #title p { font-size: 20px; } dialog { padding: 8px; } #panel { width: min(calc(100vw - 60px), calc((100dvh - 190px) * 1.6)); } }
+  @media (max-width: 380px) { #tools { gap: 2px; flex-wrap: wrap; } #tools button { min-width: 0; padding-left: 5px; padding-right: 5px; } }
+  @media (max-width: 900px), (max-height: 480px) { .stat .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }      /* just the pictures and numbers on small screens */
+  @media (max-height: 480px) { h1 img { height: 36vh; } #title p { display: none; } #title .mode { padding: 6px; } #hud { padding: 1px 10px; gap: 2px 10px; } #bar { min-height: 62px; padding: 3px 10px; } .ticket { padding: 1px 8px; } h1 { font-size: 22px; } #title { gap: 6px; justify-content: safe center; } #title p { font-size: 20px; } dialog { padding: 8px; } #panel { width: min(calc(100vw - 60px), calc((100dvh - 190px) * 1.6)); } }
 </style>
 </head>
 <body>
 <div id="app">
   <div id="hud" hidden>
-    <span class="stat" id="count"></span><span class="stat" id="coins"></span><span class="stat" id="oops"></span>
+    <span class="stat" id="count"></span><span class="stat" id="coins"></span><button class="stat" id="team" title="Helper shop"></button><button class="stat" id="location" title="Travel map"></button><span class="stat" id="oops"></span>
     <div id="tools"></div>
   </div>
   <div id="stage">
@@ -116,20 +133,28 @@
     <div id="title">
       <a id="club" href="../index.html">‹ Cozy Coding Club</a>
       <h1><img src="logo.png" alt="Cat Potion Café"></h1>
-      <p>Brew cozy potions for the cats of the forest.</p>
+      <p>Brew cozy potions for cats all around the world and beyond.</p>
       <div class="row">
         <button class="mode main" data-mode="challenge"><b>Challenge</b><span id="challengeInfo"></span></button>
         <button class="mode" data-mode="free"><b>Free play</b><span>No timers and no losing</span></button>
       </div>
-      <div class="row"><button id="cafes">My cafés</button><button id="change">Change my character</button></div>
+      <div class="row"><button id="cafes">Travel map</button><button id="change">Change my character</button></div>
     </div>
   </div>
   <div id="coach" hidden><span></span><button>Skip tutorial</button></div>
   <div id="bar" hidden><div id="carry"></div><div id="orders"></div></div>
 </div>
 <dialog id="pop"></dialog>
-<script src="art.js?v=2"></script>
-<script src="sound.js?v=2"></script>
-<script src="game.js?v=3"></script>
+<script src="art.js?v=4"></script>
+<script src="cats.js?v=4"></script>
+<script src="ocean.js?v=4"></script>
+<script src="sound.js?v=4"></script>
+<!-- one file for each café on the travel map. New cafés go here, before game.js -->
+<script src="himalaya.js?v=4"></script>
+<script src="plum.js?v=4"></script>
+<script src="deepsea.js?v=4"></script>
+<script src="space.js?v=4"></script>
+<script src="economy.js?v=4"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>
