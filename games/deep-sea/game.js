@@ -74,6 +74,14 @@ const boatArt = () => art('boat', 130, 76, p => { p.rect(60, 4, 3, 44, '#8a5a3c'
 const game = {
   id: 'deep-sea', title: 'Deep Sea Explorer', about: 'Dive into the glowing sea, take photos of its creatures, and find out why the sunken city went dark.',
   how: 'Hold where you want to swim, or use the arrow keys. Tap the camera, or press Space, to take a photo. Out of air? You just float gently home.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Fill your sea book with photos, and find out why the sunken city went dark.'],
+    ['Controls', 'Hold where you want to swim, or use the arrow keys. Tap the camera or press Space for a photo.'],
+    ['Air', 'Big bubbles give you more air. If you run out, you float home and keep everything.'],
+    ['Best photos', 'Get close and wait for sparkles. Drift up slowly to shy creatures.'],
+    ['Good to know', 'Buy a brighter headlight in the Workshop to see in darker water. Stone tablets hold clues for the Mystery.'],
+  ],
   colors: { deep: '#071430', panel: '#10244c', line: '#2f5f94', accent: '#7ff0e0', text: '#effcff', soft: '#a8c8e8' }, place: 'cave', music: SONGS[0],
   modes: [{ id: 'dive', label: 'Dive!', get note() { return D().start ? 'Start: ' + ZONES[D().start].n : 'Start at the boat'; } }],
   menu: [{ label: 'Workshop', go: () => shop() }, { label: 'Sea book', go: () => book() }, { label: 'Sea map', go: () => seaMap() }, { label: 'Mystery', go: () => mystery() }],

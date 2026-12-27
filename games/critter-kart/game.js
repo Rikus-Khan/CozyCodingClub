@@ -24,6 +24,14 @@ const fingers = new Map();                       // every finger that is touchin
 const game = {
   id: 'critter-kart', title: 'Critter Kart', about: 'Zoom around bendy tracks, grab surprise boxes and race three other animals to the finish!',
   how: 'Hold the left or right side of the screen to steer, or use the arrow keys. Tap the round button, or press Space, to use your surprise.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Finish 3 laps before the other three animals.'],
+    ['Controls', 'You drive by yourself, so just steer: hold the left or right side, or use the arrow keys.'],
+    ['Surprise boxes', 'Drive through a box to get a surprise. Use it with the round button or Space.'],
+    ['Watch out', 'Slippery things on the road make you spin.'],
+    ['Good to know', 'Grab coins on the track and spend them in the Garage. The Critter Cup is 4 races for a trophy.'],
+  ],
   modes: [{ get id() { return modeId(myTrack().id); }, label: 'Race!', get note() { return myTrack().name + ', ' + SPEEDS[level()].name; } }, { get id() { return modeId('cup'); }, label: 'Critter Cup', get note() { const c = savedCup(); return c ? 'Go on with race ' + (c.i + 1) + ' of 4' : '4 races, 1 trophy'; } }],
   menu: [{ label: 'Drivers', go: () => driverPage() }, { label: 'Tracks', go: () => trackPage() }, { label: 'Garage', go: () => garagePage() }],
   colors: { deep: '#231a45', panel: '#37296a', line: '#6f5bc4', accent: '#ffd84f' }, music: TRACKS[0].song,

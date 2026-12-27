@@ -35,6 +35,14 @@ const game = {
   id: 'spell-school', title: 'Spell School',
   about: 'Draw magic shapes to cast spells! Take classes, pass exams and duel the other students.',
   how: 'Drag to draw a shape, then let go. Keyboard: draw with arrow keys and press Space, or press 1 to 8 to cast a spell you know.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Learn 8 magic shapes, pass the exams and win every duel.'],
+    ['Controls', 'Drag to draw a shape, then let go. Keys: draw with the arrows and press Space, or press 1 to 8 for a spell you know.'],
+    ['Classes and exams', 'Take two classes, then try the exam. You need 6 right out of 8, and you can always try again.'],
+    ['Duels', 'Draw the shape shown on each spell to bounce it back. If your hearts run out, the duel is over.'],
+    ['Good to know', 'A fizzle just means the drawing was not clear, so draw it again. Mix two shapes in the lab to find secret spells.'],
+  ],
   modes: [{ id: 'hall', label: 'Start class', get note() { return D().beaten > 8 ? 'You graduated!' : D().learned ? D().learned + ' of 8 shapes learned' : 'Start your first class'; } }, { id: 'yard', label: 'Slime Yard', note: 'Endless' }],
   bestText: (b, id) => id === 'yard' ? b + ' points' : 'Nice work',
   get menu() { return [Kit.state === 'over' && { label: 'Back to class', go: () => Kit.play('hall') }, { label: 'Spell book', go: () => book() }, { label: 'Shop', go: () => shop() }].filter(Boolean); },

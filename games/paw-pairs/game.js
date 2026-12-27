@@ -55,6 +55,14 @@ const MUSIC = { step: .26, busy: .5, chords: [[48, 60, 64, 67], [45, 57, 60, 64]
 const game = {
   id: 'paw-pairs', title: 'Paw Pairs', about: 'Flip two cards at a time and find all the matching pictures.', low: true, bestText: b => b + (b === 1 ? ' try' : ' tries'),
   how: 'Tap a card to flip it, or use the arrow keys and Space. You get a quick peek at the start!',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Find all the matching pictures in as few tries as you can.'],
+    ['Controls', 'Tap a card to flip it, or use the arrow keys and Space.'],
+    ['Rules', 'Flip two cards. If they match, they stay. If not, they flip back, so remember where they were!'],
+    ['More ways to play', 'In Sneaky kitten, some cards swap places. In Two players, you take turns.'],
+    ['Good to know', 'New pairs become stickers in your album. Finish boards to open new card decks.'],
+  ],
   modes: [{ id: 'easy', label: 'Easy', note: '6 pairs' }, { id: 'medium', label: 'Medium', note: '10 pairs' }, { id: 'hard', label: 'Hard', note: '15 pairs' }, { id: 'sneaky', label: 'Sneaky kitten', note: 'Some cards swap places' }, { id: 'duo', label: 'Two players', note: 'Take turns' }],
   colors: { deep: '#2c1a3c', panel: '#48285a', line: '#8a4f94', accent: '#ffb0d4' }, place: 'birds', music: MUSIC,
   menu: [{ label: 'Card decks', go: () => decks() }, { label: 'Sticker album', go: () => album() }, { label: 'Card shop', go: () => shop() }],

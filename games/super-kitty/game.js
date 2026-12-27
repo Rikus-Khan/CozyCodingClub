@@ -52,6 +52,14 @@ let fly = null;                                  // the finger or mouse that is 
 const game = {
   id: 'super-kitty', title: 'Super Kitty', about: 'Fly over the city, rescue lost pets and send the raccoon gang running!',
   how: 'Hold where you want to fly, or use the arrow keys. Stars fly by themselves. Tap a power, or press Space, to use it.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Rescue lost pets and beat the raccoon boss in each part of the city.'],
+    ['Controls', 'Hold where you want to fly, or use the arrow keys. Your stars fly by themselves.'],
+    ['Pets', 'Touch a bubble to save the pet inside. Bonk raccoons that carry a cage to free that pet.'],
+    ['Hearts', 'Getting bonked costs a heart. If you run out, you keep your coins and can try again.'],
+    ['Powers', 'You find new powers as you play. Tap one or press Space to use it. Night Patrol goes on forever.'],
+  ],
   bestText: b => b + ' points', repeat: false,
   modes: [{ id: 'story', label: 'Save the city', get note() { return (D().atBoss === lvl() ? 'Boss rematch at ' : '') + PLACES[lvl()].name; } }, { id: 'patrol', label: 'Night Patrol', note: 'Fly forever' }],
   menu: [{ label: 'Design my cape', go: () => capePage() }, { label: 'Map', go: () => mapPage() }, { label: 'Upgrades', go: () => shopPage() }, { label: 'Pet album', go: () => albumPage() }],

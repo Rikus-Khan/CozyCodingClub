@@ -81,6 +81,10 @@ button:focus-visible, .thing:focus-visible, .animal-card:focus-visible, .color-c
 .page-top h1 { font-family: var(--pixel-font); font-size: 16px; color: var(--pink); }
 .page-body { max-width: 960px; margin: 0 auto; padding: 16px 14px 40px; text-align: center; }
 .page-body h2 { font-family: var(--pixel-font); font-size: 13px; color: var(--pink); margin: 30px 0 6px; }
+.help-list { display: grid; gap: 10px; max-width: 640px; margin: 0 auto; text-align: left; }
+.help-card { background: var(--surface); border: 2px solid var(--card); border-radius: 8px; padding: 12px 16px; }
+.page-body .help-card h2 { margin: 0 0 8px; }
+.help-card p { font-size: 23px; line-height: 1.2; color: #fff; }
 .page-note { color: #c4c4d2; font-size: 23px; line-height: 1.25; margin: 10px 0 14px; white-space: pre-wrap; }
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .tabs .popup-btn { min-height: 40px; }

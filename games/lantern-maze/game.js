@@ -37,6 +37,14 @@ const game = {
   id: 'lantern-maze', title: 'Lantern Maze', bestText: b => 'level ' + b,
   get about() { return D().fires ? 'You are in the ' + place().name + '. Find the key, open the gate and reach ' + camp() + '.' : 'It\'s dark in the hedge maze! Find the key, open the gate and reach the campfire.'; },
   how: 'Use the arrow keys, or press and hold the side you want to walk toward. Oil jars keep your lantern bright. Open chests for coins and finds!',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Find the key, open the gate and reach the campfire.'],
+    ['Controls', 'Use the arrow keys, or press and hold the side you want to walk toward.'],
+    ['Lantern oil', 'Your lantern slowly burns down. Oil jars fill it up. If it goes out, the trip ends, but you keep your coins and finds.'],
+    ['Lost Friends', 'Find all your friends first, then lead them to the campfire.'],
+    ['Good to know', 'Want no rush? In Cozy, your lantern never goes out. Reach more campfires to open new places.'],
+  ],
   modes: [{ id: 'adventure', label: 'Adventure', note: 'Watch your lantern oil' }, { id: 'cozy', label: 'Cozy', note: 'Your lantern never goes out' }, { id: 'rescue', label: 'Lost Friends', note: 'Lead them to the campfire' }],
   menu: [{ label: 'Places', go: () => placesPage() }, { label: 'Shop', go: () => shopPage() }, { label: 'My explorer', go: () => heroPage() }, { label: 'My finds', go: () => findsPage() }],
   colors: { deep: '#0c1222', panel: '#1a2640', line: '#3f5a7c', accent: '#ffc05a' }, place: 'forest', music: PLACES[0].music,

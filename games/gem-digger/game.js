@@ -25,6 +25,14 @@ const campName = () => typeof D().camp === 'string' && tidy(D().camp) || 'Biscui
 const game = {
   id: 'gem-digger', title: 'Gem Digger', about: 'Dig deep, find gems and buy better tools. Can you reach the treasure at the bottom?',
   how: 'Tap next to your miner, or use the arrow keys, to dig that way. Dirt costs 1 energy and stone costs more. Berries give you more energy.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Dig down to the treasure at depth 50.'],
+    ['Controls', 'Tap next to your miner, or use the arrow keys, to dig that way.'],
+    ['Energy', 'Dirt costs 1 energy and stone costs more. Berries give some back. When it runs out, the trip ends.'],
+    ['Tools', 'Gems earn coins. Buy better tools with them, so your next trip goes deeper.'],
+    ['Good to know', 'Nobody reaches the bottom on the first try! Cozy dig has endless energy, but each gem pays just 1 coin.'],
+  ],
   colors: { deep: '#1d1424', panel: '#33223a', line: '#6b4a5c', accent: '#ffc861' }, place: 'cave', music: PLACES[0].music,
   // Each cave keeps its own best score. The first cave still uses "play", so old best scores stay right.
   modes: [{ get id() { return place().id === 'mine' ? 'play' : 'play-' + place().id; }, label: 'Dig', get note() { return place().n; } }, { id: 'cozy', label: 'Cozy dig', note: 'Endless energy, gems pay 1 coin' }],

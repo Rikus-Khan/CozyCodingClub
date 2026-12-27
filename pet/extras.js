@@ -299,6 +299,21 @@ const Extras = {
     body.append(visitors);
   },
 
+  // ── How to play, for new players ────────────────────
+  openHelp() {
+    const body = this.openPage('How to Play'), list = make('div', 'help-list');
+    [
+      ['Goal', 'Adopt pets, take care of them and help them grow from a baby to an adult.'],
+      ['Care', 'FEED fills hunger, PLAY makes your pet happy, and SLEEP gives it energy. Tap a pet to see its bars.'],
+      ['Walks', 'Tap WALK YOUR PET and your pet follows your mouse or finger. Tap the button again to stop.'],
+      ['Wishes', 'A thought bubble is a wish. Do what your pet wishes for to get extra coins.'],
+      ['Coins and levels', 'Caring for pets earns both. Spend coins in the SHOP. Higher levels open new places.'],
+      ['Uh oh!', 'If a bar gets empty, your pet faints. Tap WAKE UP and it is fine again. Bars drop slowly while you are away, but your pet can not faint then.'],
+      ['Good to know', 'Tap + to adopt another pet. After a long, happy life, a pet with a very high level says goodbye. Your game saves by itself.'],
+    ].forEach(([name, text]) => { const card = make('div', 'help-card'); card.append(make('h2', '', name), make('p', '', text)); list.append(card); });
+    body.append(list);
+  },
+
   // ── Hide and seek: watch the bush your pet hides in ──
   openSeek() {
     const pets = gameState.pets.filter(p => p.alive), pet = pets.find(p => p.id === gameState.selectedPetId) || pets[0];
@@ -372,6 +387,7 @@ const Extras = {
 
   // Buttons for music and sound show if they are on or off
   showSound() {
+    $('btn-help').textContent = innerWidth < 600 ? '?' : 'HOW TO PLAY';
     [['music', 'MUSIC'], ['sound', 'SOUND']].forEach(([k, text]) => { const b = $('btn-' + k), on = PetSound.on[k]; b.textContent = innerWidth < 600 ? (k === 'music' ? '\u266B' : '\u266A') + (on ? '' : ' X') : text + (on ? ' ON' : ' OFF'); b.classList.toggle('off', !on); b.setAttribute('aria-pressed', on); b.title = b.ariaLabel = 'Turn ' + k + (on ? ' off' : ' on'); });
   },
 
@@ -380,6 +396,7 @@ const Extras = {
     document.querySelectorAll('.logo').forEach(c => { c.width = c.height = 32; drawLogo(c.getContext('2d')); });
     $('coin-pic').appendChild(pictureCanvas(10, 9, 2, drawCoin));
     ['music', 'sound'].forEach(k => $('btn-' + k).addEventListener('click', () => { PetSound.toggle(k); this.showSound(); PetSound.fx('click'); saveGame(); }));
+    $('btn-help').addEventListener('click', () => { PetSound.fx('click'); this.openHelp(); });
     $('btn-shop').addEventListener('click', () => { PetSound.fx('click'); this.openShop(); });
     $('btn-book').addEventListener('click', () => { PetSound.fx('click'); this.openBook(); });
     $('btn-seek').addEventListener('click', () => { PetSound.fx('click'); this.openSeek(); });

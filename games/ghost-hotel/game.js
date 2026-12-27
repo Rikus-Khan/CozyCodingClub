@@ -70,6 +70,14 @@ let chosen = null;                                // the puzzle picked from the 
 const game = {
   id: 'ghost-hotel', title: 'Friendly Ghost Hotel', about: 'Silly ghosts are checking in! Read their clues and find each one the perfect room.',
   how: 'Tap a room to check a ghost in. Tap a snack, then the room that wants it. Keys: arrows and Space, or 1 to 6 for snacks.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Give every ghost a room they love.'],
+    ['Hotel Nights', 'Read the clue, then tap the best room. When a ghost wants something, tap the snack, then their room.'],
+    ['Hearts', 'Ghosts float away if they wait too long, and that costs a heart. You have 3 each night.'],
+    ['Full House', 'A puzzle with no clock. Some ghosts do not get along, so keep them apart. Ring the bell when everyone is in.'],
+    ['Good to know', 'Spend coins in the Hotel shop on new floors and more. Keys: arrows and Space, or 1 to 6 for snacks.'],
+  ],
   bestText: (b, id) => id === 'hotel' ? 'Night ' + b : b + ' of ' + LEVELS.length + ' solved',
   modes: [{ id: 'hotel', label: 'Hotel Nights', get note() { return 'Start night ' + tonight(); } }, { id: 'puzzle', label: 'Full House', get note() { return 'Puzzle ' + (nextLevel() + 1) + ', no clock'; } }],
   menu: [{ label: 'Hotel shop', go: () => shop('hotel') }, { label: 'Pick a puzzle', go: () => puzzles() }, { label: 'Guest book', go: () => guestBook() }],

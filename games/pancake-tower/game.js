@@ -31,6 +31,14 @@ const holding = () => Kit.mouse.down || Kit.held[' '] || Kit.held.Enter;
 const game = {
   id: 'pancake-tower', title: 'Pancake Tower', about: 'Cook, stack and serve pancakes, or build a tower all the way up to space!',
   how: 'Tap, or press Space, to drop a pancake. In the café, tap a bowl, hold to pour, then tap to flip when it\'s golden. Arrow keys work too.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Pancake Café', 'Make each guest the order they ask for. Tap a bowl, hold to pour, then tap to flip when it is golden brown.'],
+    ['Stack and serve', 'Drop pancakes in the right order, add the toppings, and tap the bell.'],
+    ['Sky High', 'Tap or press Space to drop each pancake. Line it up well, because the parts that stick out fall off.'],
+    ['Hearts', 'A miss, a wrong order or a guest who waits too long costs a heart. You have 3.'],
+    ['Good to know', 'Spend your coins in the Shop. On a keyboard, use the arrow keys and Space.'],
+  ],
   bestText: (b, id) => id === 'cafe' ? 'Day ' + b : b + ' points',
   modes: [{ id: 'cafe', label: 'Pancake Café', get note() { return 'Start day ' + day(); } }, { id: 'sky', label: 'Sky High', note: 'Stack to space' }],
   menu: [{ label: 'Pick your chef', go: () => shop('chefs') }, { label: 'Shop', go: () => shop('food') }, { label: 'My café', go: () => myCafe() }],

@@ -39,6 +39,14 @@ const mySong = (k = 'mine') => D()[k] || (Kit.data[k] = k === 'mine' ? Array.fro
 const game = {
   id: 'howl-along', title: 'Howl Along', about: 'Notes float down from the moon. Hit them on the line and your wolf howls the song!', bestText: (b, id) => id === 'echo' ? plural(b, 'round') : b + ' points',
   how: 'Press the matching arrow key when a note reaches the line, or tap its lane. Long combos bring more wolves to sing with you.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Hit the notes in time and your wolf howls the song.'],
+    ['Controls', 'When a note reaches the line, press its arrow key or tap its lane.'],
+    ['Combos', 'Keep hitting notes without a miss and more wolves sing with you.'],
+    ['Copy the Owl', 'Listen to the owl, then play the same notes. You have 3 hearts.'],
+    ['Good to know', 'Stars open new songs in the Songbook. You can also write your own songs!'],
+  ],
   // The first button is always the song you played last, so you are one tap from singing
   modes: [{ id: 'twinkle', label: 'Twinkle, Twinkle', note: 'Easy' }, { id: 'echo', label: 'Copy the Owl', note: 'Listen, then sing it back' }, { id: 'free', label: 'Free howl', note: 'No points, just sing' }],
   colors: { deep: '#171038', panel: '#2a1d58', line: '#5f4aa0', accent: '#ffe28a' }, place: 'wind',

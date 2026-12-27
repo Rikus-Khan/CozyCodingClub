@@ -507,6 +507,18 @@ function nameIt(r, back) {
   form.onsubmit = e => { e.preventDefault(); keep(box.value); };
   popup('Name your potion', [row(img(drinkIcon(r), 110)), form, para('Only you can see this name. It stays on this device.')], { escape: back }); box.focus(); box.select();
 }
+// How to play, for new players. It opens from the title screen
+const HELP = [
+  ['Goal', 'Make potions for your guests, earn coins and open new cafés, from the forest all the way to Mars.'],
+  ['Controls', 'Tap where you want to go, or walk with the arrow keys and press Space to use things.'],
+  ['Make a potion', 'Tap a guest with a ! to take the order. Collect the ingredients, stir them in the cauldron, then pour, add the topping and serve it. Tap an order to see its recipe.'],
+  ['Coins', 'Every ingredient has a price, and they add up to the price of the potion. A wrong mix costs you the ingredients.'],
+  ['Mistakes', MAX_OOPS + ' mistakes in Challenge close the café for the day. Its orders start again from 0, but you keep your coins, team and recipes.'],
+  ['Helpers', 'A new helper can join after every 5 orders. They get paid for each drink they help with, and your own work is free.'],
+  ['New cafés', 'Hire all ' + HELPERS.length + ' helpers, then save up to buy the next location. Your old team keeps earning coins for you.'],
+  ['Just want to relax?', 'Free play has no timers and no losing.'],
+];
+function showHelp() { popup('How to play', [...HELP.map(([name, text]) => el('div', { className: 'how' }, el('h3', { textContent: name }), para(text))), row(button('Got it!', closePop, 'main'))], { escape: closePop }); }
 function showBook() {
   const list = RECIPES.filter(r => save.seen[r.id]);
   popup('Recipe book', [...(list.length ? list : []).map(r => el('div', { className: 'recipe' }, img(drinkIcon(r), 64), el('div', {}, el('h3', { textContent: r.name + (mode === 'challenge' ? ', ' + priceOf(r) + ' coins' : '') }), el('div', { className: 'steps' },
@@ -883,7 +895,7 @@ function toTitle() {
   guests = sitters().slice(0, 4);                    // guests sit in the café behind the title
 }
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => b.dataset.mode === 'free' ? showCafes(true) : begin('challenge'));
-$('change').onclick = () => showMaker(); $('cafes').onclick = () => showCafes(false); $('coach').querySelector('button').onclick = () => { endTutorial(); cv.focus(); };
+$('help').onclick = () => showHelp(); $('change').onclick = () => showMaker(); $('cafes').onclick = () => showCafes(false); $('coach').querySelector('button').onclick = () => { endTutorial(); cv.focus(); };
 addEventListener('pointerdown', () => Sound.start(), true); addEventListener('keydown', () => Sound.start(), true);
 for (const [k, label] of [['shop', 'Helper shop'], ['cafes', 'Travel map'], ['book', 'Recipe book'], ['music', 'Music'], ['nature', 'Nature sounds'], ['sound', 'Potion sounds'], ['home', 'Go to title']]) {
   const b = el('button', { title: label, className: k }, img(icon(k === 'cafes' ? 'map' : k), 30, label));

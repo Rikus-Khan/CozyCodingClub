@@ -32,6 +32,14 @@ const MUSIC = { step: .36, busy: .38, chords: [[48, 55, 64, 67], [45, 52, 60, 64
 const game = {
   id: 'firefly-jar', title: 'Firefly Jar', about: 'Catch glowing fireflies on a warm summer night, and find new places where rare ones live.',
   how: 'Move the jar with your mouse, finger or arrow keys. Catch bugs quickly for combo points, and stay away from the red moths!',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Catch as many glowing fireflies as you can.'],
+    ['Controls', 'Move the jar with your mouse, finger or arrow keys. Touch a firefly to catch it.'],
+    ['Combos', 'Catch fireflies quickly, one after another, for more points.'],
+    ['Red moths', 'In Summer night, a red moth takes away time and ends your combo.'],
+    ['Good to know', 'The more you catch, the more places open. In Wishes, catch the fireflies with a heart.'],
+  ],
   modes: [{ id: 'night', label: 'Summer night', note: '60 seconds' }, { id: 'calm', label: 'Calm', note: 'No timer and no moths' }, { id: 'wish', label: 'Wishes', note: 'Light lanterns for friends' }],
   colors: { deep: '#0e1a34', panel: '#182a4c', line: '#3a5a8a', accent: '#ffe66d' }, place: 'forest', music: MUSIC,
   menu: [{ label: 'Places', go: () => places() }, { label: 'My collection', go: () => collection() }, { label: 'Jar shop', go: () => shop() }],

@@ -114,6 +114,14 @@ const HELPERS = [
 const game = {
   id: 'wolf-pack-parade', title: 'Wolf Pack Parade', about: 'Lead your pack through the snow. Every star you find brings another wolf into the line!',
   how: 'Steer with the arrow keys, or swipe the way you want to go. Don\'t bump into your own pack!',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Walk to the stars. Every star brings another wolf into your line.'],
+    ['Controls', 'Steer with the arrow keys, or swipe the way you want to go.'],
+    ['Watch out', 'Bumping into your own pack ends the game. In Classic, the edges and trees do too.'],
+    ['Cozy', 'Walk off one edge and you come back on the other side.'],
+    ['Good to know', 'In Parades, find enough wolves and then lead them home to the den. Biscuits buy things in the Pack shop.'],
+  ],
   modes: [{ id: 'cozy', label: 'Cozy', note: 'Edges wrap around' }, { id: 'classic', label: 'Classic', note: 'Watch out for the edges and trees' }, { id: 'parade', label: 'Parades', get note() { return paradeName(myParade()); } }],
   get menu() {
     const next = Kit.state === 'over' && S.won && S.n < PARADES - 1 ? [{ label: 'Next parade', go: () => { D().parade = S.n + 1; Kit.put(); Kit.play('parade'); } }] : [];

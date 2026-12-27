@@ -40,6 +40,14 @@ let device = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys';
 const game = {
   id: 'tiny-knight', title: 'Tiny Knight', about: 'The bugs have taken the castle! Grab your toothpick sword, little mouse, and bonk your way to the top.',
   how: 'Arrow keys walk, Space swings, X rolls. Hold Space to charge a spin. On a phone, drag to walk and tap the round buttons. With a mouse, hold to walk and click to swing.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Bonk your way up the castle, floor by floor, and beat the boss on each one.'],
+    ['Keyboard', 'Arrow keys walk, Space swings and X rolls. Hold Space, then let go, to spin.'],
+    ['Phone or mouse', 'On a phone, drag to walk and tap the round buttons. With a mouse, hold to walk, click to swing and right click to roll.'],
+    ['Doors', 'Bonk every bug to open the doors. The big key opens the red boss door.'],
+    ['Good to know', 'Roll over water, and bonk walls with cracks in them. If you run out of hearts, your coins, keys and treasure are safe.'],
+  ],
   modes: [{ id: 'quest', label: 'Adventure', get note() { mend(); return 'Floor ' + (D().floor + 1) + ': ' + FLOORS[D().floor].name; } }, { id: 'rush', label: 'Boss Parade', note: 'All 5 bosses in a row' }],
   menu: [{ label: 'Your knight', go: () => gearPage() }, { label: 'Castle map', go: () => mapPage() }, { label: 'Bug book', go: () => bugPage() }],
   colors: { deep: '#1d1733', panel: '#33284f', line: '#7a6496', accent: '#ffd46a' }, place: '', music: SONGS[0],

@@ -42,6 +42,14 @@ const TOPS = [['map', () => gardens()], ['shop', () => shed()], ['book', () => b
 const game = {
   id: 'pocket-garden', title: 'Pocket Garden', about: 'Grow a cozy little garden. It is saved, so your flowers will be waiting when you come back!',
   how: 'Pick a seed, then tap a plot to plant it. Tap water drops to water, and tap flowers to pick them for coins. You can drag across plots too.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Grow flowers, sell them for coins and make your garden bigger.'],
+    ['Controls', 'Pick a seed at the bottom, then tap a plot. Tap water drops to water, and tap open flowers to pick them.'],
+    ['Growing', 'Each plant needs water two times: once as a seed and once as a sprout.'],
+    ['No rush', 'Nothing ever wilts, and your garden keeps growing while you are away.'],
+    ['Good to know', 'Bouquet rush is 90 seconds of flower orders. It has its own plots, so your garden stays safe.'],
+  ],
   modes: [{ id: 'play', label: 'Go to my garden', note: 'Nothing ever wilts' }, { id: 'rush', label: 'Bouquet rush', note: '90 seconds of orders' }], colors: { deep: '#1f3d33', panel: '#2c5444', line: '#5a9470', accent: '#ffe07a' }, place: 'birds', music: MUSIC.meadow,
   menu: [{ label: 'My gardens', go: () => gardens() }, { label: 'Garden shed', go: () => shed() }, { label: 'Flower book', go: () => book() }, { label: 'Decorate', go: () => decorate() }],
   bestText: b => b + ' coins', repeat: false,

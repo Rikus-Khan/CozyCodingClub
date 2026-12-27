@@ -111,6 +111,14 @@ ICONS.den = p => { p.ball(10, 15, 9, 11, '#6a7a9c'); p.rect(0, 19, 21, 3, '#4fae
 const game = {
   id: 'moonlight-run', title: 'Moonlight Run', about: 'Race through the forest at night. Jump the logs and grab the moons!',
   how: 'Tap or press Space to jump. Do it again in the air for a double jump. A glowing golden moon gives you a shield.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Run as far as you can and grab the moons.'],
+    ['Controls', 'Tap or press Space to jump. Do it again in the air for a double jump.'],
+    ['Hearts', 'Every bump costs a heart. The run ends when they are gone.'],
+    ['Golden moon', 'A glowing golden moon gives you a shield for a little while.'],
+    ['Good to know', 'Trails have an end. Win stars for getting home, finding enough moons and never bumping. Moon stroll is calm, with no hearts to lose.'],
+  ],
   modes: [{ id: 'play', label: 'Play', note: 'Run as far as you can' }, { id: 'trail', label: 'Trails', get note() { return trailName(myTrail()); } }, { id: 'stroll', label: 'Moon stroll', note: 'Calm. No hearts to lose' }],
   get menu() {
     const next = Kit.state === 'over' && S.home && S.trail != null && S.trail < TRAILS - 1 ? [{ label: 'Next trail', go: () => { D().trail = S.trail + 1; Kit.put(); Kit.play('trail'); } }] : [];

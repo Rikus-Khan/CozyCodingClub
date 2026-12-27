@@ -61,6 +61,14 @@ const Noise = {
 const game = {
   id: 'space-mail', title: 'Space Mail', about: 'Launch your mail rocket and let the planets bend its path. Everyone in space is waiting for a letter!',
   how: 'Drag to aim, farther for more fuel, then press LAUNCH. On a keyboard, use the arrow keys and Space. Less fuel earns more stars!',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Fly your rocket to the flag to deliver the letter.'],
+    ['Controls', 'Drag to aim. Drag farther for more fuel. Then press LAUNCH. Keys: arrows and Space.'],
+    ['Planets', 'Planets pull your rocket and bend its path. Curve around things that are in the way.'],
+    ['Stars', 'Less fuel earns more stars, up to 3 for each letter.'],
+    ['Good to know', 'You can try as often as you like. Fly through the floating stamp, then deliver the letter, to keep the stamp.'],
+  ],
   modes: [{ id: 'mail', label: 'Deliver mail', get note() { return sent() ? starSum() + ' of 75 stars' : 'Your first letter is ready'; } }],
   menu: [{ label: 'Rocket shop', go: () => shop() }, { label: 'Stamp album', go: () => album() }],
   colors: { deep: '#120e30', panel: '#2a2058', line: '#6a55b0', accent: '#ffe07a' },

@@ -61,6 +61,14 @@ const model = (look, x, y, pose, mood, o = {}) => { if (!o.noShadow) new Px(G).f
 const game = {
   id: 'fashion-paws', title: 'Fashion Paws', about: 'Dress up animal models, match the theme, and win over three very funny judges!',
   how: 'Tap clothes to put them on, then tap Show time. On a keyboard, use the arrow keys and Space, and 1 to 6 to change drawers.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Dress your model to match the theme and get enough points from three judges.'],
+    ['Controls', 'Tap clothes to put them on, then tap Show time. Keys: arrows, Space, and 1 to 6 for the drawers.'],
+    ['The judges', 'The owl likes the right theme. The flamingo likes the right colors. The frog likes a full look with patterns.'],
+    ['Coins', 'Shows earn coins, and new clothes cost coins.'],
+    ['Good to know', 'Speed Show is four quick themes against the clock. Dress-up Time has no judges at all.'],
+  ],
   colors: { deep: '#2a1234', panel: '#43204e', line: '#8a4a84', accent: '#ffc4e0', text: '#fff2fa', soft: '#dcb8d8' },
   music: SONG,
   modes: [{ id: 'tour', label: 'Fashion Tour', get note() { const n = D().show || 0; return n >= THEMES.length ? 'Encore shows' : 'Show ' + (n + 1) + ' of ' + THEMES.length; } }, { id: 'speed', label: 'Speed Show', note: 'Be quick' }, { id: 'free', label: 'Dress-up Time', note: 'No judges' }],

@@ -37,6 +37,14 @@ const MODES = [
 const game = {
   id: 'animal-circus', title: 'Animal Circus', about: 'The best little circus in the woods! Do every trick right on the beat, and the crowd will throw flowers.',
   how: 'Tap or press Space on the beat. Some tricks need left and right, or up and down: tap that side, or use the arrow keys.',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Do every trick right on the beat, so the crowd throws flowers.'],
+    ['Controls', 'Tap, or press Space. When a trick has sides, tap that side or use the arrow keys.'],
+    ['Timing', 'A ring shrinks around your performer. Tap when it is smallest. For the balancing ball, press and hold, then let go at the flag.'],
+    ['Hearts', 'A missed trick can cost a heart. The show ends when they run out.'],
+    ['Good to know', 'Win a star to open the next show. If the timing feels tricky, turn on Relaxed timing.'],
+  ],
   bestText: (b, id) => id === 'tour' ? b + ' of ' + STOPS * 3 + ' stars' : b + ' points',
   colors: { deep: '#2a1030', panel: '#431c46', line: '#8a4470', accent: '#ffd35a' }, modes: MODES,
   music: { step: .22, busy: .5, drum: true, per: 6, chords: [[48, 60, 64, 67], [43, 59, 62, 67], [53, 60, 65, 69], [43, 59, 62, 65]], scale: [72, 74, 76, 79, 81, 84, 86] },

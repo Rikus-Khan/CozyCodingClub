@@ -74,6 +74,7 @@
   dialog.live::backdrop { background: #140d2240; }   /* lighter, so you can watch the café while you brew */
   dialog h2 { font: 17px/1.5 var(--pixel); color: #6b2f52; margin-bottom: 8px; text-align: center; }
   dialog p { text-align: center; margin: 6px 0; }
+  .how { border-top: 3px dotted #c9a878; padding: 8px 0; } .how h3 { text-align: left; font: 26px/1.1 var(--body); color: #6b2f52; } .how p { text-align: left; margin: 2px 0 0; }
   dialog .row { margin-top: 12px; }
   #panel { display: block; margin: 8px auto; image-rendering: pixelated; touch-action: none; cursor: pointer; border: 4px solid var(--wood); width: min(576px, calc(100vw - 60px), max(256px, calc((100dvh - 230px) * 1.6))); }
   dialog p:has(+ #panel) { min-height: 3.2em; }   /* room for two lines, so the picture never moves when the message changes */
@@ -140,7 +141,7 @@
         <button class="mode main" data-mode="challenge"><b>Challenge</b><span id="challengeInfo"></span></button>
         <button class="mode" data-mode="free"><b>Free play</b><span>No timers and no losing</span></button>
       </div>
-      <div class="row"><button id="cafes">Travel map</button><button id="change">Change my character</button></div>
+      <div class="row"><button id="help">How to play</button><button id="cafes">Travel map</button><button id="change">Change my character</button></div>
     </div>
   </div>
   <div id="coach" hidden><span></span><button>Skip tutorial</button></div>
@@ -159,6 +160,6 @@
 <script src="robots.js?v=5"></script>
 <script src="mars.js?v=5"></script>
 <script src="economy.js?v=5"></script>
-<script src="game.js?v=5"></script>
+<script src="game.js?v=6"></script>
 </body>
 </html>

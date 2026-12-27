@@ -49,6 +49,14 @@ function mood() { const cave = S.s.place === 'cave' && !S.sea; Sound.song = S.se
 const game = {
   id: 'escape-island', title: 'Escape the Island', about: 'Your boat is broken! Explore, solve puzzles, fix the boat and sail home.',
   how: 'Tap things to look at them. Tap something in your bag, then tap where to use it. Or use the arrow keys and Space. Stuck? Ask the parrot!',
+  // The How to play page: a short title and what it means
+  help: [
+    ['Goal', 'Find the 4 things that fix your boat, then sail home.'],
+    ['Controls', 'Tap things to look at them or pick them up. You can also use the arrow keys and Space.'],
+    ['Your bag', 'Tap something in your bag, then tap where to use it. Some things in your bag can be put together.'],
+    ['Stuck?', 'Tap the parrot for a hint, as often as you like.'],
+    ['Good to know', 'Look for 10 golden shells. They buy hats for the parrot. Your adventure is saved, so you can take a break.'],
+  ],
   modes: [{ id: 'play', label: 'Play', get note() { const s = checkSave(D().run); return s ? 'Keep going: ' + parts(s) + ' of 4 boat parts' : 'A brand new island'; } }],
   low: true, bestText: b => 'Home in ' + clock(b),
   menu: [{ label: 'New island', go: () => fresh() }, { label: 'Parrot hats', go: () => hats() }, { label: 'Badges', go: () => badges() }],

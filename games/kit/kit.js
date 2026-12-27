@@ -136,10 +136,12 @@ const Kit = {
     const b = m.querySelector('button.main'); if (b) b.focus({ preventScroll: true });
   },
   extras() { return (this.game.menu || []).map(o => el('button', { onclick: () => { Sound.start(); Sound.fx('click'); o.go(); } }, o.label)); },
+  // How to play: every game lists its own short rules in game.help
+  helpPage() { Sound.start(); Sound.fx('click'); this.popup('How to play', [el('div', { className: 'help' }, ...this.game.help.map(([name, text]) => el('div', {}, el('h2', {}, name), el('p', {}, text))))]); },
   playButtons() { return el('div', { className: 'row' }, ...this.modes.map((m, i) => el('button', { className: i ? '' : 'main', onclick: () => this.play(m.id) }, m.label, el('small', {}, [m.note, this.say(m.id)].filter(Boolean).join('. ') || 'Good luck!')))); },
   toTitle() {
     this.state = 'title'; this.score = 0; this.parts = []; this.floats = []; Sound.quiet = false; const g = this.game;
-    this.fit(); g.init(this.mode); const x = this.extras();
+    this.fit(); g.init(this.mode); const x = this.extras(); if (g.help) x.unshift(el('button', { onclick: () => this.helpPage() }, 'How to play'));
     this.menu(pic(art('icon', 42, 42, g.icon), 84), el('h1', {}, g.title), el('p', {}, g.about), this.playButtons(), x.length ? el('div', { className: 'row' }, ...x) : null, el('p', { className: 'how' }, g.how));
   },
   play(mode) {
