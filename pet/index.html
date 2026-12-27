@@ -2510,6 +2510,9 @@ document.getElementById('pet-area').addEventListener('click', function() {
 
 let gameLoopInterval = null;
 
+// How much each stat drops every second (used while you play and while you are away)
+const DECAY = { hunger: 2 / 600, happiness: 1 / 600, energy: 1 / 900 };
+
 // While a finger or mouse button is down, wait to redraw the pets, so taps on them never get lost
 let pointerIsDown = false;
 document.addEventListener('pointerdown', () => { pointerIsDown = true; }, true);
@@ -2544,12 +2547,13 @@ function startGameLoop() {
 
       // Stat decay (check every tick — decay rates are per 30s/45s)
       // We decay 1 point every second proportionally
-      pet.hunger = Math.max(0, pet.hunger - (2 / 600));     // -2 per 10 minutes
-      pet.happiness = Math.max(0, pet.happiness - (1 / 600)); // -1 per 10 minutes
-      pet.energy = Math.max(0, pet.energy - (1 / 900));      // -1 per 15 minutes
+      pet.hunger = Math.max(0, pet.hunger - DECAY.hunger);          // -2 per 10 minutes
+      pet.happiness = Math.max(0, pet.happiness - DECAY.happiness); // -1 per 10 minutes
+      pet.energy = Math.max(0, pet.energy - DECAY.energy);          // -1 per 15 minutes
 
-      // Faint check
-      if (pet.hunger <= 0 || pet.happiness <= 0 || pet.energy <= 0) {
+      // Faint check (_fainted remembers that the popup is already showing, so it only appears once)
+      if (!pet._fainted && (pet.hunger <= 0 || pet.happiness <= 0 || pet.energy <= 0)) {
+        pet._fainted = true;
         showPopup(
           pet.name + ' fainted!',
           'Oh no! ' + pet.name + ' needs help!',
@@ -2570,9 +2574,11 @@ function startGameLoop() {
 }
 
 function revivePet(pet) {
-  pet.hunger = 50;
-  pet.happiness = 50;
-  pet.energy = 50;
+  // Low stats come back up to 50. Stats that are already higher stay where they are.
+  pet.hunger = Math.max(50, pet.hunger);
+  pet.happiness = Math.max(50, pet.happiness);
+  pet.energy = Math.max(50, pet.energy);
+  pet._fainted = false;
 }
 
 function petDied(pet) {
@@ -3057,6 +3063,7 @@ function saveGame() {
     selectedPetId: gameState.selectedPetId,
     walkCooldownEnd: gameState.walkCooldownEnd,
     nextPetId: nextPetId,
+    savedAt: Date.now(),  // so we know how long you were away
     ...Extras.pack(),     // coins, shop things, pet book, music and sound buttons
   };
   try {
@@ -3077,17 +3084,17 @@ function loadGame() {
     nextPetId = Math.max(data.nextPetId || 1, ...gameState.pets.map(p => p.id + 1));
     Extras.unpack(data);
 
-    // Apply offline decay (capped at -50 per stat)
-    const now = Date.now();
+    // While you were away, stats dropped at the same slow speed as when you play.
+    // They never drop more than 50, and never below 10, so a pet can't faint while you're gone.
+    // Older saves don't say when they were made, so those pets lose nothing.
+    const secondsAway = Number.isFinite(data.savedAt) ? Math.max(0, (Date.now() - data.savedAt) / 1000) : 0;
     gameState.pets.forEach(pet => {
+      pet._fainted = false;  // the popup is gone after a reload, so let it show again if needed
       if (!pet.alive || pet.stage === 'baby') return;
-
-      // We don't know exact time away, but we saved every 5s
-      // so the difference from last save approximates offline time
-      // For now, just cap at -50 so pet doesn't die while you're away
-      pet.hunger = Math.max(pet.hunger - 50, 0);
-      pet.happiness = Math.max(pet.happiness - 50, 0);
-      pet.energy = Math.max(pet.energy - 50, 0);
+      Object.keys(DECAY).forEach(stat => {
+        const lost = Math.min(50, DECAY[stat] * secondsAway);
+        pet[stat] = Math.min(pet[stat], Math.max(10, pet[stat] - lost));
+      });
     });
 
     return gameState.pets.length > 0;
