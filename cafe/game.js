@@ -128,7 +128,10 @@ function store() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }
 /* ───────── Handy helpers ───────── */
 const $ = id => document.getElementById(id);
 const rand = n => Math.floor(Math.random() * n), pick = a => a[rand(a.length)], clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+// Big numbers are easier to read with commas: 1250000 becomes 1,250,000. The top bar has less room, so it says 1.25M
+const commas = t => typeof t === 'string' ? t.replace(/\d{5,}/g, d => Number(d).toLocaleString('en-US')) : t;
+const short = v => v < 1e6 ? String(v) : Math.floor(v / 1e4) / 100 + 'M';
+function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); if (props.textContent) e.textContent = commas(props.textContent); e.append(...kids.map(commas)); return e; }
 const urls = new Map();
 function img(canvas, size, alt = '') { if (!urls.has(canvas)) urls.set(canvas, canvas.toDataURL()); return el('img', { src: urls.get(canvas), width: size, height: size, alt }); }
 const drinkIcon = r => cupIcon(r.cup, r.color, r.top);
@@ -139,7 +142,7 @@ const groups = items => [...new Set(items)].map(k => [k, items.filter(i => i ===
 const counted = (items, size) => groups(items).map(([k, n]) => el('span', { className: 'many' }, img(icon(k), size, NAMES[k]), n > 1 ? '×' + n : ''));
 const listNames = items => groups(items).map(([k, n]) => NAMES[k] + (n > 1 ? ' ×' + n : '')).join(', ');
 let toastTimer;
-function toast(msg) { $('toast').textContent = msg; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 3200); }
+function toast(msg) { $('toast').textContent = commas(msg); $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 3200); }
 
 /* ───────── The world ───────── */
 const cv = $('world'); let g = cv.getContext('2d');
@@ -389,7 +392,7 @@ function serve(q, c) {
   const pay = paid ? priceOf(r) + ((alone ? 0 : c.stir + c.pour + (c.ice || 0) + tip + bonus) + (q.rush ? RUSH.pay : 0) + (last ? SPECIAL.bonus : 0)) * level : 0, kept = pay - wages;
   q.state = 'drinking'; q.sip = q.more ? 3 : 5; q.mood = 5; q.drink = c; save.served++; save.made[r.id] = (save.made[r.id] || 0) + 1; tutorialServed++;
   if (paid) { save.coins += kept; logIn(cafe).c += kept; save.count[cafe] = count() + 1; if (!q.special) save.sinceSpecial++; }
-  Sound.fx('good'); sparkle(q.x, q.y - 46, last ? '#ffe27a' : '#ff8fb0', last ? 26 : 14, 'heart'); if (paid) bits.push({ x: q.x + 14, y: q.y - 62, vx: 0, vy: -11, t: 1.8, kind: 'coins', text: '+' + kept });
+  Sound.fx('good'); sparkle(q.x, q.y - 46, last ? '#ffe27a' : '#ff8fb0', last ? 26 : 14, 'heart'); if (paid) bits.push({ x: q.x + 14, y: q.y - 62, vx: 0, vy: -11, t: 1.8, kind: 'coins', text: commas('+' + kept) });
   toast(!paid ? pick(THANKS) : (last ? 'Wow, a big tip!' : pick(THANKS)) + ' +' + pay + ' coins, ' + (wages ? 'wages -' + wages : 'no wages!') + (perfect && save.streak > 2 ? ' Perfect streak: ' + save.streak + '!' : ''));
   if (tutorial && tutorialServed === 3) endTutorial();
   store(); refresh(); if (paid && count() === hireAt() && teamSize(cafe) < HELPERS.length) toast('That makes ' + count() + ' orders! A new helper can join for free. Open the helper shop.'); checkFinished();
@@ -464,8 +467,8 @@ function refresh() {
 // Coins, coins a minute from your other cafés, and the price of your next location. Runs whenever money comes in
 function showMoney() {
   const free = mode === 'free', next = nextCafe(cafe), more = passive(); $('coins').hidden = free; if (free) { $('location').hidden = true; for (const k of ['shop', 'cafes']) $('tools').querySelector('.' + k).classList.remove('ready'); return; }
-  setIcons($('coins'), img(icon('coin'), 26), word('Coins'), String(save.coins), more ? el('small', { textContent: '+' + more + ' a min' }) : '');
-  $('location').hidden = !next || save.open[next]; if (next) setIcons($('location'), img(icon('map'), 26), word('Location'), Math.min(save.coins, locationCost(next)) + ' / ' + locationCost(next));
+  setIcons($('coins'), img(icon('coin'), 26), word('Coins'), commas(short(save.coins)), more ? el('small', { textContent: '+' + short(more) + ' a min' }) : '');
+  $('location').hidden = !next || save.open[next]; if (next) setIcons($('location'), img(icon('map'), 26), word('Location'), commas(short(Math.min(save.coins, locationCost(next))) + ' / ' + short(locationCost(next))));
   const shop = canBuy(), go = canBuyLocation(cafe), b = k => $('tools').querySelector('.' + k); b('shop').classList.toggle('ready', shop); b('cafes').classList.toggle('ready', go);
   if (go && !showMoney.told) toast('You can buy the ' + CAFES[next].name + '! Open the travel map.'); showMoney.told = go;
 }
@@ -509,7 +512,7 @@ function nameIt(r, back) {
 }
 // How to play, for new players. It opens from the title screen
 const HELP = [
-  ['Goal', 'Make potions for your guests, earn coins and open new cafés, from the forest all the way to Mars.'],
+  ['Goal', 'Make potions for your guests, earn coins and open new cafés, from the forest all the way to a castle in the clouds.'],
   ['Controls', 'Tap where you want to go, or walk with the arrow keys and press Space to use things.'],
   ['Make a potion', 'Tap a guest with a ! to take the order. Collect the ingredients, stir them in the cauldron, then pour, add the topping and serve it. Tap an order to see its recipe.'],
   ['Coins', 'Every ingredient has a price, and they add up to the price of the potion. A wrong mix costs you the ingredients.'],
@@ -551,15 +554,25 @@ function picture(n) {
 }
 const sitters = () => here.tables.slice(0, 5).reduce((all, t, i) => [...all, { ...newGuest(all), table: t, x: t.x, y: t.y - 15, dir: 'front', walk: 0, path: [], state: 'drinking', drink: { recipe: here.recipes[i], cup: here.recipes[i].cup, top: here.recipes[i].top }, recipe: here.recipes[i], wait: 0, mood: 0, blink: i }], []);
 // Shows every café: where you've been, where you can go and what is still locked
+// Painting every café at once would freeze the map, so each picture is painted when you scroll near it, one at a time
+function pictureSoon(n) {
+  if (pictures[n]) return picture(n);
+  const i = el('img', { width: 240, height: 108, alt: CAFES[n].name, src: 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==' });
+  const watch = new IntersectionObserver(seen => { if (!seen.some(s => s.isIntersecting)) return; watch.disconnect(); waiting.push([i, n]); if (waiting.length === 1) setTimeout(paintNext, 30); }, { rootMargin: '300px' });
+  watch.observe(i); return i;
+}
+const waiting = [];
+function paintNext() { const [i, n] = waiting[0]; if (i.isConnected) i.src = picture(n).src; waiting.shift(); if (waiting.length) setTimeout(paintNext, 16); }
 function showCafes(free = mode === 'free') {
   const go = n => { later = []; closePop(); begin(free ? 'free' : 'challenge', n); }, have = STOPS.filter(n => save.open[n]).length, inside = n => mode && n === cafe;
   const card = (n, i) => {
     const open = free || save.open[n], done = save.done[n], c = done ? 1 : Math.min(1, save.count[n] / GOAL), before = STOPS[i - 1], sale = !open && save.open[before], b = button(inside(n) ? 'You are here' : 'Go', () => go(n), 'main'); b.disabled = !!inside(n); b.setAttribute('aria-label', b.textContent + ': ' + CAFES[n].name);
-    return el('div', { className: 'place card' + (done ? ' have' : '') + (open ? '' : sale ? ' forsale' : ' locked') }, el('div', { className: 'view' }, picture(n), open ? '' : sale ? saleSign(n) : img(icon('lock'), 44, 'Locked'), el('span', { className: 'stop', textContent: i + 1 })), el('b', { textContent: CAFES[n].name }), el('span', { textContent: CAFES[n].blurb }),
+    return el('div', { className: 'place card' + (done ? ' have' : '') + (open ? '' : sale ? ' forsale' : ' locked') }, el('div', { className: 'view' }, pictureSoon(n), open ? '' : sale ? saleSign(n) : img(icon('lock'), 44, 'Locked'), el('span', { className: 'stop', textContent: i + 1 })), el('b', { textContent: CAFES[n].name }), el('span', { textContent: CAFES[n].blurb }),
       free || !open ? '' : el('div', { className: 'track' }, el('i', { style: 'width:' + c * 100 + '%' })), free ? '' : open && done ? el('span', { className: 'earns' }, img(icon('coin'), 24), inside(n) ? 'Earns ' + save.rate[n] + ' a minute when you leave' : save.rate[n] + ' coins a minute') : open ? checklist(n) : sale ? checklist(before) : el('span', { textContent: 'Finish the ' + CAFES[before].name + ' first' }), open ? b : sale ? buy(before) : '');
   };
   function buy(from) { const need = stillNeed(from), b = button(need ? 'You need ' + need : 'Buy this location', () => askLocation(from), 'main'); b.disabled = !canBuyLocation(from); return b; }
   popup('Travel map', [para(free ? 'Free play: pick any café you like!' : 'You can visit ' + have + ' of ' + STOPS.length + ' cafés. To open the next one, hire all ' + HELPERS.length + ' helpers and buy its location.'), el('div', { className: 'map' }, ...STOPS.map(card)), row(button('Close', closePop))], { escape: closePop }); pop.classList.add('wide');
+  const at = STOPS.indexOf(mode ? cafe : save.at); if (at > 2) pop.querySelectorAll('.map .place')[at].scrollIntoView({ block: 'center' });      // start at the café you're in
 }
 function showMaker(done) {
   const look = { ...(save.look || defaultLook()) }, view = el('canvas', { width: 56, height: 68 }), form = el('div');

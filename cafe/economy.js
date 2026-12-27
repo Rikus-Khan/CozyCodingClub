@@ -3,14 +3,14 @@
    To open the next café you need two things: a full team of 5 helpers, and enough coins to buy its location. */
 
 /* ───────── Prices. Easy to change! One number for each café, in travel order ───────── */
-const PAY = [1, 2, 3, 5, 8, 13, 20, 30];               // potions, wages and tips are worth this many times more in each café
+const PAY = [1, 2, 3, 5, 8, 13, 20, 30, 50, 80, 130, 200, 320, 500, 800, 1300, 2000, 3200, 5000, 8000];               // potions, wages and tips are worth this many times more in each café
 const SHELF_PRICE = [6, 7, 8, 9];                      // what one ingredient adds to a potion's price: top shelf first, lower shelves cost more
 const WAGE = { taker: 1, server: 2, gather: 3, mixer: 5, finisher: 6 };   // coins a helper earns for each drink they work on. All together must be less than the cheapest potion (3 top shelf ingredients)
 const HIRE_AT = [5, 10, 15, 20, 25];                   // hiring is free! These are the orders you need for your 1st, 2nd, 3rd, 4th and 5th helper
 const UPGRADE_COST = [200, 450];                       // the first and second upgrade for a helper (times PAY)
 const STOCK_COST = [25, 60, 140, 240];                 // new ingredients in the first café
-const LOCATION_COST = [0, 350, 1500, 2500, 4200, 8500, 25000, 28000];    // buying each location. The first one is already yours
-const PRICE_UP = [1, 5, 9, 17, 30, 95, 85, 140];        // ingredients to stock cost this many times more in each café
+const LOCATION_COST = [0, 350, 1500, 2500, 4200, 8500, 25000, 28000, 55000, 100000, 170000, 300000, 480000, 800000, 1300000, 2200000, 3500000, 6000000, 9500000, 15000000];    // buying each location. The first one is already yours
+const PRICE_UP = [1, 5, 9, 17, 30, 95, 85, 140, 225, 360, 570, 900, 1450, 2300, 3700, 6000, 9500, 15000, 24000, 38000];        // ingredients to stock cost this many times more in each café
 const TOP_LEVEL = 3, FAST = [1, 1.3, 1.6];             // helper levels, and how fast each level is
 const RATE_MINUTES = 10, RATE_LEAST = 3;               // a café's pay is your average over the last 10 minutes there (at least 3)
 const OLD_RATE = 55;                                   // coins a minute (times PAY) for cafés finished before the game kept track
