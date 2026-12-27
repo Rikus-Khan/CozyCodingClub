@@ -98,9 +98,9 @@ const alien = blender('alien', (p, o) => {
 
 MORE_CAFES[6] = {
   name: 'Space station café', blurb: 'Floating high above planet Earth', W: 580, start: 290,
-  jars: [['comet', 30, 42], ['moondust', 30, 75], ['star', 30, 108], ['sprout', 256, 111], ['milk', 293, 111], ['citrus', 330, 111], ['cocoacube', 550, 42], ['nebula', 550, 75], ['freezeberry', 550, 108]].map(([k, x, y]) => ({ k, x, y })),
+  jars: [['comet', 30, 42], ['moondust', 30, 75], ['nebula', 30, 108], ['sprout', 256, 111], ['milk', 293, 111], ['citrus', 330, 111], ['cocoacube', 550, 42], ['star', 550, 75], ['freezeberry', 550, 108]].map(([k, x, y]) => ({ k, x, y })),
   tables: [[80, 200], [176, 254], [290, 212], [404, 254], [500, 202]].map(([x, y]) => ({ x, y })), tableDrop: 8, leftSeats: [404],
-  cauldron: 140, station: 208, counter: { x: 450, l: 384, r: 520 }, homes: { taker: { x: 340, y: 156 }, gather: { x: 60, y: 146 }, mixer: { x: 234, y: 138 }, server: { x: 400, y: 146 } },
+  cauldron: 140, station: 208, counter: { x: 450, l: 384, r: 520 }, homes: { taker: { x: 340, y: 156 }, gather: { x: 60, y: 146 }, mixer: { x: 234, y: 138 }, server: { x: 400, y: 146 }, finisher: { x: 494, y: 140 } },
   blocks: [[96, 114, 88, 14], [384, 114, 136, 15]], door: { x: 290, y: 284 }, lanterns: [], windowLight: [[292, 45, 110], [78, 36, 50], [440, 36, 50]], plants: [[293, 98, 60, '#5fb8e0'], [30, 70, 60, '#5f98d0'], [550, 70, 60, '#5f98d0'], [36, 244, 40, '#e07ac8'], [290, 206, 90, '#7a7ac8']],
   recipes: [
     { id: 'orbitlatte', name: 'Orbit Latte', items: ['milk', 'moondust', 'cocoacube'], cup: 'zerog', top: 'cream', color: '#c99a7a', from: 0 },

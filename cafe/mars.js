@@ -213,9 +213,9 @@ const marsBoxy = blender('ma_boxy', (p, o) => {
 
 MORE_CAFES[8] = {
   name: 'Mars dome café', blurb: 'A glass garden on the red planet', W: 600, start: 340,
-  jars: [['ma_cocoa', 528, 42], ['ma_strawberry', 568, 42], ['ma_rhubarb', 528, 75], ['ma_potato', 568, 75], ['ma_rockcandy', 528, 108], ['ma_melon', 568, 108], ['ma_milk', 250, 157], ['ma_butterscotch', 286, 157], ['ma_ice', 322, 157]].map(([k, x, y], i) => i < 6 ? { k, x, y } : { k, x, y, depth: 181, at: { x, y: 190, face: 'back' } }),
+  jars: [['ma_cocoa', 528, 42], ['ma_strawberry', 568, 42], ['ma_ice', 528, 75], ['ma_milk', 568, 75], ['ma_butterscotch', 528, 108], ['ma_melon', 568, 108], ['ma_potato', 250, 157], ['ma_rhubarb', 286, 157], ['ma_rockcandy', 322, 157]].map(([k, x, y], i) => i < 6 ? { k, x, y } : { k, x, y, depth: 181, at: { x, y: 190, face: 'back' } }),
   tables: [[74, 212], [170, 252], [286, 262], [402, 252], [500, 214]].map(([x, y]) => ({ x, y })), tableDrop: 8, leftSeats: [],
-  cauldron: 452, station: 372, counter: { x: 54, l: 0, r: 100 }, homes: { taker: { x: 196, y: 150 }, gather: { x: 500, y: 146 }, mixer: { x: 400, y: 138 }, server: { x: 84, y: 146 } },
+  cauldron: 452, station: 372, counter: { x: 54, l: 0, r: 100 }, homes: { taker: { x: 196, y: 150 }, gather: { x: 500, y: 146 }, mixer: { x: 400, y: 138 }, server: { x: 84, y: 146 }, finisher: { x: 22, y: 140 } },
   blocks: [[404, 114, 96, 14], [0, 114, 100, 15], [224, 167, 126, 14], [0, 242, 48, 28], [540, 242, 60, 28]], furniture: [{ y: 181, x: 228, top: 120, art: 'ma_rover' }], door: { x: 134, y: 125, back: true }, lanterns: [[58, 0], [182, 4], [386, 4], [482, 2]], windowLight: [[284, 60, 120], [134, 74, 50]],
   plants: [[550, 60, 70, '#7ad87a'], [570, 246, 40, '#7ad86a'], [286, 212, 80, '#7ab87a']],
   recipes: [
@@ -234,6 +234,7 @@ MORE_CAFES[8] = {
     gather: { animal: 'cat', fur: 'orange', pattern: 'tabby', wear: { k: 'overalls', c: '#5f9a52', d: '#fff0d0' }, hat: 'ma_garden' },
     mixer: { animal: 'cat', fur: 'grey', pattern: '', wear: { k: 'vest', c: '#d98a4a', d: '#fff0d8', sleeve: '#f0dcb4' }, hat: 'ma_rocks', eyes: '#9be86a' },
     server: { animal: 'cat', fur: 'black', pattern: 'tuxedo', wear: { k: 'astro', c: '#f0d8b4', d: '#c8502f' }, hat: 'ma_bubble', eyes: '#9be86a' },
+    finisher: { animal: 'cat', fur: 'cream', pattern: 'points', wear: { k: 'flight', c: '#8a5a9a', d: '#ffb45a' }, hat: 'ma_scarf', hatColor: '#5fa8b0', eyes: '#6fc4ff' },
   },
   paint: () => ({ room: paintMarsRoom(), table: paintCrateTable(), cauldron: paintMarsCauldron(), ma_rover: paintOldRover(), front: paintMarsFront(), ...paintMarsLand() }), view: drawMars, bar: marsBar, fire: 'plate', plate: '#ff9a3c', brew: '#ff8f5a',
   // the airlock light, a drip of water for the plants, and glowing stones in the oven

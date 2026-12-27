@@ -111,9 +111,9 @@ const jellyBlob = blender('jelly', (p, o) => {
 
 MORE_CAFES[5] = {
   name: 'Deep sea café', blurb: 'A glass dome where the sea glows', W: 600, start: 340,
-  jars: [['glowkelp', 27, 42], ['bubbles', 67, 42], ['inkberry', 27, 75], ['anemone', 67, 75], ['plankton', 27, 108], ['seajelly', 67, 108], ['ventspice', 412, 171], ['seasalt', 448, 171], ['sunstone', 484, 171]].map(([k, x, y], i) => i < 6 ? { k, x, y } : { k, x, y, depth: 192, at: { x, y: 200, face: 'back' } }),
+  jars: [['glowkelp', 27, 42], ['bubbles', 67, 42], ['anemone', 27, 75], ['seajelly', 67, 75], ['seasalt', 27, 108], ['plankton', 67, 108], ['inkberry', 412, 171], ['ventspice', 448, 171], ['sunstone', 484, 171]].map(([k, x, y], i) => i < 6 ? { k, x, y } : { k, x, y, depth: 192, at: { x, y: 200, face: 'back' } }),
   tables: [[72, 200], [186, 250], [296, 206], [396, 256], [544, 226]].map(([x, y]) => ({ x, y })), tableDrop: 8, leftSeats: [544],
-  cauldron: 298, station: 150, counter: { x: 552, l: 502, r: 600 }, homes: { taker: { x: 226, y: 150 }, gather: { x: 104, y: 146 }, mixer: { x: 178, y: 138 }, server: { x: 512, y: 146 } },
+  cauldron: 298, station: 150, counter: { x: 552, l: 502, r: 600 }, homes: { taker: { x: 226, y: 150 }, gather: { x: 104, y: 146 }, mixer: { x: 178, y: 138 }, server: { x: 512, y: 146 }, finisher: { x: 580, y: 140 } },
   blocks: [[254, 114, 88, 16], [502, 114, 98, 15], [394, 178, 108, 14]], furniture: [{ y: 192, x: 390, top: 136, art: 'island' }], door: { x: 298, y: 284 }, lanterns: [[182, 8], [410, 8]], windowLight: [[170, 60, 100], [300, 50, 110], [430, 60, 100]],
   plants: [[14, 146, 30, '#ff6fc8'], [586, 154, 30], [16, 254, 34, '#8f7aff'], [582, 254, 34, '#ff9a5a'], [448, 170, 60, '#5f9ae0'], [150, 262, 26], [47, 60, 70, '#5a90b0']],
   recipes: [

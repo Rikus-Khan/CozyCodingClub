@@ -219,13 +219,14 @@ MORE_CAFES[7] = {
   name: 'Robot city café', blurb: 'A bright diner where robots go meow', W: 600, start: 340,
   jars: ['ro_oat', 'ro_spark', 'ro_gummy', 'ro_lime', 'ro_mint', 'ro_banana', 'ro_popcorn', 'ro_spring', 'ro_neon'].map((k, i) => ({ k, x: 132 + i * 33, y: 108 })),
   tables: [[118, 208], [210, 256], [310, 210], [412, 256], [516, 210]].map(([x, y]) => ({ x, y })), tableDrop: 8, leftSeats: [412],
-  cauldron: 470, station: 548, counter: { x: 56, l: 0, r: 106 }, homes: { taker: { x: 262, y: 156 }, gather: { x: 380, y: 146 }, mixer: { x: 575, y: 138 }, server: { x: 104, y: 146 } },
+  cauldron: 470, station: 548, counter: { x: 56, l: 0, r: 106 }, homes: { taker: { x: 262, y: 156 }, gather: { x: 380, y: 146 }, mixer: { x: 575, y: 138 }, server: { x: 104, y: 146 }, finisher: { x: 26, y: 140 } },
   blocks: [[0, 114, 106, 15], [418, 114, 104, 14]], door: { x: 62, y: 284 }, lanterns: [[112, 6], [416, 6], [524, 6]], windowLight: [[180, 45, 90], [310, 45, 100], [556, 42, 50]], plants: [[264, 92, 90, '#5f9a90'], [60, 40, 60, '#5f8ab0'], [310, 212, 100, '#8a6a50'], [552, 250, 46, '#3fb8a8']],
   // four ingredients to buy. The first two potions only use free ones
   shop: ['ro_banana', 'ro_popcorn', 'ro_spring', 'ro_neon'],
   crew: {
     taker: { animal: 'cat', fur: 'silver', pattern: 'tabby', wear: { k: 'puffer', c: '#ff4f9a', d: '#ffffff' }, hat: 'ro_visor', hatColor: '#3fe8e0' }, gather: { animal: 'cat', fur: 'orange', pattern: 'bicolor', eyes: '#ffd76a', wear: { k: 'overalls', c: '#3f8fb8', d: '#ffd86a' }, hat: 'goggles', hatColor: '#ff8a4a' },
     mixer: { animal: 'cat', fur: 'grey', pattern: '', eyes: '#9be86a', apron: '#8a6ad0', hat: 'ro_propeller', hatColor: '#3fb0a8' }, server: { animal: 'cat', fur: 'black', pattern: 'tuxedo', eyes: '#9be86a', wear: { k: 'flight', c: '#2f8f90', d: '#ffe04a' }, hat: 'ro_clip', hatColor: '#ffc83f' },
+    finisher: { animal: 'cat', fur: 'white', pattern: 'calico', eyes: '#6fc4ff', wear: { k: 'coat', c: '#f4f8f8', e: '#ff6f8f' }, hat: 'ro_propeller', hatColor: '#ff7ab0' },
   },
   recipes: [
     { id: 'ro_sparkshake', name: 'Spark Shake', items: ['ro_oat', 'ro_spark', 'ro_gummy'], cup: 'ro_battery', top: 'ro_mallow', color: '#ff8fa8', from: 0 },

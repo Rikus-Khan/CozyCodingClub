@@ -77,6 +77,7 @@
   dialog .row { margin-top: 12px; }
   #panel { display: block; margin: 8px auto; image-rendering: pixelated; touch-action: none; cursor: pointer; border: 4px solid var(--wood); width: min(576px, calc(100vw - 60px), max(256px, calc((100dvh - 230px) * 1.6))); }
   dialog p:has(+ #panel) { min-height: 3.2em; }   /* room for two lines, so the picture never moves when the message changes */
+  @media (max-width: 600px) { dialog p:has(+ #panel) { min-height: 3.7em; } }   /* phones: three lines, in case the web font is slow and the backup font is wider */
   @media (max-width: 360px) { dialog p:has(+ #panel) { min-height: 4.8em; } }
   .pick { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 96px; }
   .glowing { background: #fff3a8; border-color: #c98a1c; }
@@ -105,9 +106,10 @@
   .stop { position: absolute; left: 0; top: 0; min-width: 32px; padding: 6px 8px; font: 14px var(--pixel); color: var(--ink); background: var(--gold); }
   .track { width: 100%; height: 12px; background: var(--paper); border: 2px solid var(--wood); } .track i { display: block; height: 100%; background: #5fa04e; }
   .recipe h3 { text-align: left; font: 26px var(--body); color: #6b2f52; }
+  .helper .deal { display: grid; gap: 6px; flex: none; } .helper > div > .wage { display: flex; align-items: center; gap: 4px; color: #35662c; } dialog .price img { display: inline-block; vertical-align: middle; margin: 0 6px 0 0; }
   .recipe .steps, .big-steps { display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .recipe .steps span, .big-steps span { display: inline-flex; align-items: center; gap: 4px; }
-  .helper > div { flex: 1; } .helper button { flex: none; min-width: 84px; font-size: 21px; } button:disabled { background: #dccba6; color: #5d4757; cursor: default; box-shadow: none; }
+  .helper > div:not(.deal) { flex: 1; } .helper button { flex: none; min-width: 84px; font-size: 21px; } button:disabled { background: #dccba6; color: #5d4757; cursor: default; box-shadow: none; }
   .big-steps { flex-direction: column; font-size: 24px; width: max-content; max-width: 100%; margin: 8px auto; }
   #maker { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
   #maker canvas { width: 168px; height: 204px; image-rendering: pixelated; background: #59784f; border: 4px solid var(--wood); }
@@ -115,7 +117,7 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chips button { padding: 4px 9px; min-width: 44px; box-shadow: none; }
   .chips button[aria-pressed="true"] { background: var(--gold); outline: 3px solid #6b2f52; }
-  @media (max-width: 560px) { .helper { flex-wrap: wrap; } .helper > div { flex: 1 1 60%; } .helper button { width: 100%; } #maker { grid-template-columns: 1fr; justify-items: center; } #maker canvas { width: 112px; height: 136px; } .stat { font-size: 21px; } #hud { gap: 4px 12px; } #carry { min-width: 84px; max-width: 160px; } }
+  @media (max-width: 560px) { .helper { flex-wrap: wrap; } .helper > div:not(.deal) { flex: 1 1 60%; } .helper .deal { width: 100%; } .helper button { width: 100%; } #maker { grid-template-columns: 1fr; justify-items: center; } #maker canvas { width: 112px; height: 136px; } .stat { font-size: 21px; } #hud { gap: 4px 12px; } #carry { min-width: 84px; max-width: 160px; } }
   @media (max-width: 380px) { #tools { gap: 2px; flex-wrap: wrap; } #tools button { min-width: 0; padding-left: 5px; padding-right: 5px; } }
   @media (max-width: 900px), (max-height: 480px) { .stat .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }      /* just the pictures and numbers on small screens */
   @media (max-height: 480px) { h1 img { height: 36vh; } #title p { display: none; } #title .mode { padding: 6px; } #hud { padding: 1px 10px; gap: 2px 10px; } #bar { min-height: 62px; padding: 3px 10px; } .ticket { padding: 1px 8px; } h1 { font-size: 22px; } #title { gap: 6px; justify-content: safe center; } #title p { font-size: 20px; } dialog { padding: 8px; } #panel { width: min(calc(100vw - 60px), calc((100dvh - 190px) * 1.6)); } }
@@ -145,18 +147,18 @@
   <div id="bar" hidden><div id="carry"></div><div id="orders"></div></div>
 </div>
 <dialog id="pop"></dialog>
-<script src="art.js?v=4"></script>
-<script src="cats.js?v=4"></script>
-<script src="ocean.js?v=4"></script>
-<script src="sound.js?v=4"></script>
+<script src="art.js?v=5"></script>
+<script src="cats.js?v=5"></script>
+<script src="ocean.js?v=5"></script>
+<script src="sound.js?v=5"></script>
 <!-- one file for each café on the travel map. New cafés go here, before game.js -->
-<script src="himalaya.js?v=4"></script>
-<script src="plum.js?v=4"></script>
-<script src="deepsea.js?v=4"></script>
-<script src="space.js?v=4"></script>
-<script src="robots.js?v=4"></script>
-<script src="mars.js?v=4"></script>
-<script src="economy.js?v=4"></script>
-<script src="game.js?v=4"></script>
+<script src="himalaya.js?v=5"></script>
+<script src="plum.js?v=5"></script>
+<script src="deepsea.js?v=5"></script>
+<script src="space.js?v=5"></script>
+<script src="robots.js?v=5"></script>
+<script src="mars.js?v=5"></script>
+<script src="economy.js?v=5"></script>
+<script src="game.js?v=5"></script>
 </body>
 </html>

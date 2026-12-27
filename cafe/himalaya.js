@@ -128,9 +128,9 @@ const yeti = blender('yeti', (p, o) => {
 
 MORE_CAFES[3] = {
   name: 'Himalaya tea house', blurb: 'A stone tea house among snowy peaks', W: 568, start: 250,
-  jars: ['tealeaf', 'milk', 'cardamom', 'ginger', 'honey', 'apricot', 'pinksalt', 'barley', 'buckthorn'].map((k, i) => ({ k, x: i < 5 ? 392 + i * 36 : 392 + (i - 5) * 36, y: i < 5 ? 55 : 92 })),
+  jars: ['tealeaf', 'milk', 'cardamom', 'honey', 'pinksalt', 'apricot', 'ginger', 'barley', 'buckthorn'].map((k, i) => ({ k, x: i < 5 ? 392 + i * 36 : 392 + (i - 5) * 36, y: i < 5 ? 55 : 92 })),
   tables: [[92, 206], [196, 256], [300, 204], [412, 254], [494, 204]].map(([x, y]) => ({ x, y })), tableDrop: 8, leftSeats: [412],
-  cauldron: 66, station: 330, counter: { x: 231, l: 168, r: 294 }, homes: { taker: { x: 250, y: 160 }, gather: { x: 440, y: 146 }, mixer: { x: 358, y: 138 }, server: { x: 150, y: 146 } },
+  cauldron: 66, station: 330, counter: { x: 231, l: 168, r: 294 }, homes: { taker: { x: 250, y: 160 }, gather: { x: 440, y: 146 }, mixer: { x: 358, y: 138 }, server: { x: 150, y: 146 }, finisher: { x: 284, y: 138 } },
   blocks: [[14, 114, 104, 14], [168, 114, 126, 15]], door: { x: 284, y: 284 }, lanterns: [[120, 8], [300, 8], [366, 8]], windowLight: [[155, 50, 60], [244, 50, 80], [333, 50, 60]], plants: [],
   recipes: [
     { id: 'chaisun', name: 'Sunrise Chai', items: ['tealeaf', 'milk', 'cardamom'], cup: 'chai', top: 'cinnamon', color: '#d9955a', from: 0 },

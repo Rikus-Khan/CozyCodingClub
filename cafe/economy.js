@@ -1,15 +1,16 @@
 'use strict';
-/* Cat Potion Café: money. Prices, helper teams, ingredients to stock, buying new locations, and coins from cafés you've finished.
-   To open the next café you need three things: 25 orders, a full team, and enough coins to buy its location. */
+/* Cat Potion Café: money. What potions cost, what helpers earn, ingredients to stock, buying new locations, and coins from cafés you've finished.
+   To open the next café you need two things: a full team of 5 helpers, and enough coins to buy its location. */
 
 /* ───────── Prices. Easy to change! One number for each café, in travel order ───────── */
-const PAY = [1, 2, 3, 5, 8, 13, 20, 30];               // drinks are worth this many times more in each café
-const HIRE_AT = [5, 10, 15, 20];                       // orders you need before you can hire your 1st, 2nd, 3rd and 4th helper
-const HIRE_COST = [40, 60, 85, 115];                   // what they cost in the first café
-const STOCK_COST = [20, 45, 75, 100];                  // new ingredients in the first café
-const LOCATION_COST = [0, 160, 700, 1300, 2200, 4500, 7500, 13000];   // buying each location. The first one is already yours
-const PRICE_UP = [1, 4, 7, 13, 23, 55, 62, 100];       // prices in each café are this many times higher
-const UPGRADE_UP = [2, 4];                             // a helper upgrade costs this many times their first price
+const PAY = [1, 2, 3, 5, 8, 13, 20, 30];               // potions, wages and tips are worth this many times more in each café
+const SHELF_PRICE = [6, 7, 8, 9];                      // what one ingredient adds to a potion's price: top shelf first, lower shelves cost more
+const WAGE = { taker: 1, server: 2, gather: 3, mixer: 5, finisher: 6 };   // coins a helper earns for each drink they work on. All together must be less than the cheapest potion (3 top shelf ingredients)
+const HIRE_AT = [5, 10, 15, 20, 25];                   // hiring is free! These are the orders you need for your 1st, 2nd, 3rd, 4th and 5th helper
+const UPGRADE_COST = [200, 450];                       // the first and second upgrade for a helper (times PAY)
+const STOCK_COST = [25, 60, 140, 240];                 // new ingredients in the first café
+const LOCATION_COST = [0, 350, 1500, 2500, 4200, 8500, 25000, 28000];    // buying each location. The first one is already yours
+const PRICE_UP = [1, 5, 9, 17, 30, 95, 85, 140];        // ingredients to stock cost this many times more in each café
 const TOP_LEVEL = 3, FAST = [1, 1.3, 1.6];             // helper levels, and how fast each level is
 const RATE_MINUTES = 10, RATE_LEAST = 3;               // a café's pay is your average over the last 10 minutes there (at least 3)
 const OLD_RATE = 55;                                   // coins a minute (times PAY) for cafés finished before the game kept track
@@ -21,12 +22,24 @@ const priceIn = (list, i) => i < list.length ? list[i] : Math.round(list[list.le
 const spotOn = n => STOPS.indexOf(n), tidy = v => v < 100 ? Math.round(v / 5) * 5 : v < 1000 ? Math.round(v / 10) * 10 : Math.round(v / 50) * 50;
 const teamIn = n => mode === 'free' ? save.freeTeam : save.team[n] = save.team[n] || {};
 const teamSize = n => HELPERS.filter(h => (save.team[n] || {})[h.id]).length;
-const hireAt = (n = cafe) => HIRE_AT[Math.min(3, teamSize(n))], hireCost = (n = cafe) => tidy(HIRE_COST[Math.min(3, teamSize(n))] * priceIn(PRICE_UP, spotOn(n)));
-const upgradeCost = (h, n = cafe) => tidy(HIRE_COST[HELPERS.indexOf(h)] * priceIn(PRICE_UP, spotOn(n)) * UPGRADE_UP[(save.team[n][h.id] || 1) - 1]);
+const hireAt = (n = cafe) => HIRE_AT[Math.min(HIRE_AT.length - 1, teamSize(n))];
+const upgradeCost = (h, n = cafe) => tidy(UPGRADE_COST[(save.team[n][h.id] || 1) - 1] * priceIn(PAY, spotOn(n)));
 const locationCost = n => tidy(priceIn(LOCATION_COST, spotOn(n)));      // the price to buy café n
 const nextCafe = n => STOPS[spotOn(n) + 1];
 
 /* ───────── Ingredients ───────── */
+// Works out which shelf every jar is on, once for each café. A café without shelves, like Robot City's belt, gets dearer along the line instead
+function shelves(n) {
+  const c = CAFES[n]; if (c.shelf) return c.shelf; const rows = [...new Set(c.jars.map(j => j.y))].sort((a, b) => a - b).filter((y, i, all) => !i || y - all[i - 1] > 6), out = {};
+  c.jars.forEach((j, i) => out[j.k] = rows.length < 2 ? (c.shop.includes(j.k) ? 2 : i < 3 ? 0 : 1) : rows.filter(y => j.y - y > -1).length - 1); return c.shelf = out;
+}
+const worth = (k, n = cafe) => priceIn(SHELF_PRICE, shelves(n)[k] || 0) * priceIn(PAY, spotOn(n));      // what one of these adds to a potion's price
+const priceOf = (r, n = cafe) => r.items.reduce((a, k) => a + worth(k, n), 0);
+// Mixing or serving the wrong potion costs the shop its ingredients. You never go below 0 coins. The tutorial and free play are for practice
+function wasted(items) {
+  if (mode !== 'challenge' || tutorial) return ''; const lost = Math.min(save.coins, items.reduce((a, k) => a + worth(k), 0)); if (!lost) return '';
+  save.coins -= lost; showMoney(); return ' You lost ' + lost + (lost === 1 ? ' coin' : ' coins') + ' of ingredients.';
+}
 const toStock = (n = cafe) => CAFES[n].jars.map(j => j.k).filter(k => CAFES[n].shop.includes(k));
 const stocked = k => mode !== 'challenge' || !here.shop.includes(k) || !!save.stock[k];
 const stockCost = (k, n = cafe) => tidy(priceIn(STOCK_COST, CAFES[n].shop.indexOf(k)) * priceIn(PRICE_UP, spotOn(n)));
@@ -36,34 +49,46 @@ function buyStock(k) {
 }
 function askStock(k) {
   const cost = stockCost(k), b = button('Buy for ' + cost + ' coins', () => { if (buyStock(k)) { closePop(); toast('Now you have ' + NAMES[k] + '! Guests can order new potions.'); } }, 'main'); b.disabled = save.coins < cost;
-  popup('A new ingredient', [row(img(icon(k), 88)), para('You can stock ' + NAMES[k] + ' for ' + cost + ' coins. You pay once and the jar stays full.'), para(b.disabled ? 'You have ' + save.coins + ' coins. Keep serving, you will get there!' : 'You have ' + save.coins + ' coins.'), row(b, button('Not now', closePop))], { escape: closePop });
+  popup('A new ingredient', [row(img(icon(k), 88)), para('You can stock ' + NAMES[k] + ' for ' + cost + ' coins. You pay once and the jar stays full. Each one adds ' + worth(k) + ' coins to the price of a potion.'), para(b.disabled ? 'You have ' + save.coins + ' coins. Keep serving, you will get there!' : 'You have ' + save.coins + ' coins.'), row(b, button('Not now', closePop))], { escape: closePop });
 }
 
 /* ───────── Hiring ───────── */
 const lookOf = h => (here.crew && here.crew[h.id]) || h.look;
 const levelOf = id => teamIn(cafe)[id] || 1;
-const cannotHire = () => count() < hireAt() ? 'At ' + hireAt() + ' orders' : save.coins < hireCost() ? 'Need ' + (hireCost() - save.coins) + ' more' : '';
+const cannotHire = () => count() < hireAt() ? 'At ' + hireAt() + ' orders' : '';
+const wageOf = (h, n = cafe) => WAGE[h.id] * priceIn(PAY, spotOn(n));
+// Helpers on a break stay on your team, but they don't work or earn a wage until you call them back
+const restIn = n => mode === 'free' ? {} : save.rest[n] = save.rest[n] || {};
 function hire(h) {
-  const team = teamIn(cafe); if (team[h.id] || !yours(cafe)) return;
-  if (mode === 'challenge') { if (cannotHire()) return; save.coins -= hireCost(); }      // helpers only cost coins. Your orders never go down
-  team[h.id] = 1; bought('hire ' + h.id); addStaff(h); Sound.fx('good'); sparkle(homeOf(h).x, homeOf(h).y - 30, '#ffe27a', 16); showShop(); checkFinished();
+  const team = teamIn(cafe); if (team[h.id] || !yours(cafe) || (mode === 'challenge' && cannotHire())) return;
+  team[h.id] = 1; bought('hire ' + h.id); addStaff(h); Sound.fx('good'); sparkle(homeOf(h).x, homeOf(h).y - 30, '#ffe27a', 16);
+  if (mode === 'challenge' && !finished() && teamSize(cafe) === HELPERS.length) { closePop(); checkFinished(); } else showShop();
+}
+function takeBreak(h) {
+  const rest = restIn(cafe); if (rest[h.id]) { delete rest[h.id]; addStaff(h); } else { rest[h.id] = 1; stopWork(h); }
+  Sound.fx('pop'); bought('break'); showShop();
+}
+// A helper leaves the room. Anything they were in the middle of goes back on the to-do list, and finished drinks stay on the counter
+function stopWork(h) {
+  const s = helper(h.id); if (!s) return; if (h.id === 'server' && s.job) tray.unshift({ ...s.job.drink, by: s.job.drink.by.filter(k => k !== 'server') }); if (h.id === 'mixer') pot = null; staff = staff.filter(o => o !== s);
 }
 function upgrade(h) {
   const team = teamIn(cafe), cost = upgradeCost(h); if (!team[h.id] || !yours(cafe) || team[h.id] >= TOP_LEVEL || save.coins < cost) return;
   save.coins -= cost; team[h.id]++; bought('upgrade ' + h.id); Sound.fx('good'); showShop();
 }
-function sendHome(h) { delete save.freeTeam[h.id]; if (h.id === 'gather') prep = null; if (h.id === 'mixer') pot = null; staff = staff.filter(s => s.h !== h); store(); showShop(); }
+function sendHome(h) { delete save.freeTeam[h.id]; stopWork(h); store(); showShop(); }
 function bought() { store(); refresh(); }
 function showShop() {
   if (!yours(cafe)) return;
-  const free = mode === 'free', team = teamIn(cafe), full = HELPERS.every(h => team[h.id]);
+  const free = mode === 'free', team = teamIn(cafe), rest = restIn(cafe), full = HELPERS.every(h => team[h.id]), all = HELPERS.reduce((a, h) => a + wageOf(h), 0);
   popup('Helper shop', [
-    ...(free ? [para('Free play: call in any helper you like, for free!')] : [checklist(cafe), para(full ? 'Your whole team is here! Upgrades are extra. You never need them to move on.' : 'Next helper: ' + hireCost() + ' coins, once you have ' + hireAt() + ' orders. They stay for good!'), para('You have ' + save.coins + ' coins.')]),
+    ...(free ? [para('Free play: call in any helper you like, for free!')] : [checklist(cafe), para(full ? 'Your whole team is here! Together they earn ' + all + ' coins a drink.' : cannotHire() ? 'Your next helper can join at ' + hireAt() + ' orders. You have ' + count() + '.' : 'A new helper can join right now, for free!'), para('Helpers get a wage for each drink they work on. Your own work is free, and guests only tip when you help. So you keep more coins!'), para('You have ' + save.coins + ' coins.')]),
     ...HELPERS.map(h => {
-      const have = team[h.id], top = have >= TOP_LEVEL, cost = have && !free && !top ? upgradeCost(h) : 0, why = free ? '' : have ? (top ? 'Top level!' : save.coins < cost ? 'Upgrade: ' + cost : '') : cannotHire();
-      const b = button(free ? (have ? 'Send home' : 'Call in') : why || (have ? 'Upgrade: ' + cost : 'Hire: ' + hireCost()), () => free && have ? sendHome(h) : have ? upgrade(h) : hire(h), 'main'); b.disabled = !!why; b.setAttribute('aria-label', b.textContent + ' ' + h.name);
-      const face = img(drawChar(lookOf(h)), 84); face.style.width = '70px';
-      return el('div', { className: 'recipe helper' }, face, el('div', {}, el('h3', { textContent: h.name + (have > 1 ? ' ' + '★'.repeat(have - 1) : '') }), el('span', { textContent: h.about })), b);
+      const have = team[h.id], top = have >= TOP_LEVEL, cost = have && !free && !top ? upgradeCost(h) : 0, why = free ? '' : have ? (top ? 'Top level!' : '') : cannotHire(), buttons = el('div', { className: 'deal' });
+      const b = button(free ? (have ? 'Send home' : 'Call in') : why || (have ? 'Upgrade: ' + cost : 'Hire for free'), () => free && have ? sendHome(h) : have ? upgrade(h) : hire(h), have && !free ? '' : 'main'); b.disabled = !!why || (!!cost && save.coins < cost); b.setAttribute('aria-label', b.textContent + ' ' + h.name); buttons.append(b);
+      if (have && !free) { const z = button(rest[h.id] ? 'Back to work' : 'Take a break', () => takeBreak(h), rest[h.id] ? 'main' : ''); z.setAttribute('aria-label', z.textContent + ': ' + h.name); buttons.append(z); }
+      const face = img(drawChar(lookOf(h)), 84); face.style.width = '70px'; if (rest[h.id]) face.style.opacity = '.45';
+      return el('div', { className: 'recipe helper' }, face, el('div', {}, el('h3', { textContent: h.name + (have > 1 ? ' ' + '★'.repeat(have - 1) : '') }), el('span', { textContent: h.about }), free ? '' : el('span', { className: 'wage' }, img(icon('coin'), 20), rest[h.id] ? 'On a break, no wage' : 'Wage: ' + wageOf(h) + (wageOf(h) === 1 ? ' coin' : ' coins') + ' a drink')), buttons);
     }),
     ...(free ? [] : toStock().filter(k => !stocked(k)).map(k => { const cost = stockCost(k), b = button(save.coins < cost ? 'Need ' + (cost - save.coins) + ' more' : 'Buy: ' + cost, () => { if (buyStock(k)) showShop(); }, 'main'); b.disabled = save.coins < cost; b.setAttribute('aria-label', b.textContent + ' ' + NAMES[k]); return el('div', { className: 'recipe helper' }, el('span', { className: 'goods' }, img(icon(k), 56)), el('div', {}, el('h3', { textContent: NAMES[k][0].toUpperCase() + NAMES[k].slice(1) }), el('span', { textContent: 'New ingredient, ' + cost + ' coins. Opens up new potions.' })), b); })),
     row(button('Close shop', closePop))], { escape: closePop });
@@ -84,15 +109,15 @@ function updateMoney(dt) {
 }
 
 /* ───────── Moving on ───────── */
-// The three things you need, with little pictures. Green means done
+// What you need, with little pictures. Green means done
 function checklist(n) {
   const next = nextCafe(n), line = (ic, text, ok) => el('span', { className: 'need' + (ok ? ' ok' : '') }, img(icon(ic), 24), text + (ok ? ' ✓' : ''));
-  return el('div', { className: 'needs' }, line('heart', 'Orders ' + save.count[n] + ' / ' + GOAL, save.done[n] || save.count[n] >= GOAL), line('shop', 'Team ' + teamSize(n) + ' / ' + HELPERS.length, teamSize(n) === HELPERS.length), next ? (save.open[next] ? line('map', 'Location bought', true) : line('coin', 'Location ' + Math.min(save.coins, locationCost(next)) + ' / ' + locationCost(next), save.coins >= locationCost(next))) : '');
+  return el('div', { className: 'needs' }, line('shop', 'Team ' + teamSize(n) + ' / ' + HELPERS.length, teamSize(n) === HELPERS.length), next ? (save.open[next] ? line('map', 'Location bought', true) : line('coin', 'Location ' + Math.min(save.coins, locationCost(next)) + ' / ' + locationCost(next), save.coins >= locationCost(next))) : '', save.done[n] || teamSize(n) === HELPERS.length ? '' : line('heart', save.count[n] >= hireAt(n) ? 'A new helper is ready!' : 'Next helper at ' + hireAt(n) + ' orders. You have ' + save.count[n], false));
 }
 // Says kindly what's still missing before you can move on
 function stillNeed(n) {
-  const next = nextCafe(n), out = []; if (!save.done[n]) { if (save.count[n] < GOAL) out.push((GOAL - save.count[n]) + ' more ' + (GOAL - save.count[n] === 1 ? 'order' : 'orders')); if (teamSize(n) < HELPERS.length) out.push((HELPERS.length - teamSize(n)) + ' more ' + (HELPERS.length - teamSize(n) === 1 ? 'helper' : 'helpers')); }
-  if (next && save.coins < locationCost(next)) out.push((locationCost(next) - save.coins) + ' more coins'); return out.length > 2 ? out.slice(0, 2).join(', ') + ' and ' + out[2] : out.join(' and ');
+  const next = nextCafe(n), out = []; if (!save.done[n]) { const more = HELPERS.length - teamSize(n); if (more) out.push(more + ' more ' + (more === 1 ? 'helper' : 'helpers')); }
+  if (next && save.coins < locationCost(next)) out.push((locationCost(next) - save.coins) + ' more coins'); return out.join(' and ');
 }
 const canBuyLocation = n => !!nextCafe(n) && !save.open[nextCafe(n)] && !!save.done[n] && save.coins >= locationCost(nextCafe(n));
 // You can only work in a café that's yours. Free play lets you visit them all
@@ -125,23 +150,23 @@ function showSold(n, next) {
     if (!still && t > cutAt && t < 4.5) for (let i = 0; i < 36; i++) { const u = t - cutAt; p.rect((i * 53) % 240 + Math.sin(u * 3 + i) * 5, -8 + u * (34 + i % 5 * 9) - i % 4 * 12, 3, 3, ['#ffe27a', '#ff9cc4', '#8fd8ff', '#a9e394'][i % 4]); }
   } };
 }
+// A full team can run the café without you, so that finishes it
 function checkFinished() {
-  if (mode !== 'challenge' || save.done[cafe]) return;
-  if (count() >= GOAL && teamSize(cafe) === HELPERS.length) { save.done[cafe] = true; save.miss[cafe] = 0; updateRate(cafe); store(); refresh(); const n = cafe; whenFree(() => winCafe(n)); }
-  else if (count() === GOAL) toast('That makes ' + GOAL + ' orders! Now you need ' + stillNeed(cafe) + '.');
+  if (mode !== 'challenge' || save.done[cafe] || teamSize(cafe) < HELPERS.length) return;
+  save.done[cafe] = true; save.miss[cafe] = 0; updateRate(cafe); store(); refresh(); const n = cafe; whenFree(() => winCafe(n));
 }
 // Lights up the shop or map button when there's something new you can buy
 function canBuy() { return mode === 'challenge' && ((teamSize(cafe) < HELPERS.length && !cannotHire()) || toStock().some(k => !stocked(k) && save.coins >= stockCost(k))); }
 
 /* ───────── Helper teams, dressed for the place. The forest team lives in game.js ─────────
-   A new café can put its own crew: { taker, gather, mixer, server } and shop: ['ingredient', ...] in its own file instead. */
+   A new café can put its own crew: { taker, gather, mixer, finisher, server } and shop: ['ingredient', ...] in its own file instead. */
 const catLook = (fur, pattern, wear, hat = 'none', more = {}) => ({ animal: 'cat', fur, pattern, wear, hat, ...more });
 const CREWS = {
-  2: { taker: catLook('cream', 'points', { k: 'stripes', c: '#fff8ee', d: '#4f7fc0' }, 'straw', { eyes: '#6fc4ff' }), gather: catLook('orange', 'tabby', { k: 'overalls', c: '#4f7fa8', d: '#fff4e0' }, 'cap', { hatColor: '#ef6a62' }), mixer: catLook('black', 'tuxedo', { k: 'stripes', c: '#fff4e4', d: '#c8484f', e: '#4a3a58' }, 'pirate', { eyes: '#9be86a' }), server: catLook('white', 'calico', { k: 'floral', c: '#3fa8b0', d: '#fff4e4' }, 'flowers') },
-  3: { taker: catLook('white', 'calico', { k: 'apronskirt', c: '#3f4a78', d: '#e8a03a' }, 'flowers', { bob: 1 }), gather: catLook('#d9a45e', 'spots', { k: 'puffer', c: '#ff7a3a', d: '#fff4e0', e: '#5fe0a0' }, 'goggles', { hatColor: '#3f6fc0' }), mixer: catLook('cream', 'points', { k: 'chuba', c: '#7a3f4a', d: '#e8a03a' }, 'flaps', { fluff: 1, eyes: '#6fc4ff', hatColor: '#b8443f' }), server: catLook('grey', '', { k: 'vest', c: '#5a4a4a', d: '#fff0d8', sleeve: '#f0e0c8' }, 'topi', { eyes: '#9be86a', hatColor: '#c8484f' }) },
-  4: { taker: catLook('white', 'calico', { k: 'kimono', c: '#e8789c', d: '#ffd05a', e: '#ffffff', dots: '#fff0f4' }, 'blossom', { bob: 1, eyes: '#ffd76a' }), gather: catLook('brown', 'tabby', { k: 'haori', c: '#4f6f5a', d: '#e8dcc8' }, 'straw'), mixer: catLook('black', '', { k: 'kimono', c: '#4a5a88', d: '#8a5a40', e: '#e8dcc8' }, 'glasses', { eyes: '#ffd75a' }), server: catLook('silver', 'tabby', { k: 'haori', c: '#8f3a4a', d: '#b8c8d8' }, 'none', { fluff: 1 }) },
-  5: { taker: catLook('grey', 'bicolor', { k: 'flight', c: '#3f6fa8', d: '#4fe0d0' }, 'cap', { fold: 1, eyes: '#ffb84a', hatColor: '#3f5a90' }), gather: catLook('orange', 'tabby', { k: 'diver', c: '#3f8a90' }, 'helmet'), mixer: catLook('#5a4452', 'tortie', { k: 'coat', c: '#ffcf3f', e: '#fff8e0' }, 'goggles', { eyes: '#ffc85a', hatColor: '#ffb04a' }), server: catLook('white', '', { k: 'sweater', c: '#3f6a98', d: '#ffffff' }, 'watch', { fluff: 1, eyes: '#6fc4ff', hatColor: '#c8484f' }) },
-  6: { taker: catLook('silver', 'tabby', { k: 'flight', c: '#3f6fd0', d: '#ffd05a' }, 'headset'), gather: catLook('#b97f56', '', { k: 'astro', c: '#ff9a4a', d: '#4f8fe8' }, 'headset', { eyes: '#a8e07a' }), mixer: catLook('black', 'tuxedo', { k: 'cardigan', c: '#e8eefa', d: '#6fc4ff', e: '#ff9a6a' }, 'glasses', { eyes: '#9be86a' }), server: catLook('orange', 'bicolor', { k: 'astro', c: '#f4f8ff', d: '#ff7a4a' }) },
+  2: { taker: catLook('cream', 'points', { k: 'stripes', c: '#fff8ee', d: '#4f7fc0' }, 'straw', { eyes: '#6fc4ff' }), gather: catLook('orange', 'tabby', { k: 'overalls', c: '#4f7fa8', d: '#fff4e0' }, 'cap', { hatColor: '#ef6a62' }), mixer: catLook('black', 'tuxedo', { k: 'stripes', c: '#fff4e4', d: '#c8484f', e: '#4a3a58' }, 'pirate', { eyes: '#9be86a' }), server: catLook('white', 'calico', { k: 'floral', c: '#3fa8b0', d: '#fff4e4' }, 'flowers'), finisher: catLook('grey', 'tabby', { k: 'floral', c: '#ff8a5a', d: '#fff0b0' }, 'sunnies', { eyes: '#6fc4ff' }) },
+  3: { taker: catLook('white', 'calico', { k: 'apronskirt', c: '#3f4a78', d: '#e8a03a' }, 'flowers', { bob: 1 }), gather: catLook('#d9a45e', 'spots', { k: 'puffer', c: '#ff7a3a', d: '#fff4e0', e: '#5fe0a0' }, 'goggles', { hatColor: '#3f6fc0' }), mixer: catLook('cream', 'points', { k: 'chuba', c: '#7a3f4a', d: '#e8a03a' }, 'flaps', { fluff: 1, eyes: '#6fc4ff', hatColor: '#b8443f' }), server: catLook('grey', '', { k: 'vest', c: '#5a4a4a', d: '#fff0d8', sleeve: '#f0e0c8' }, 'topi', { eyes: '#9be86a', hatColor: '#c8484f' }), finisher: catLook('orange', 'bicolor', { k: 'cardigan', c: '#3f8a78', d: '#ffe0a0', e: '#e8a03a' }, 'beanie', { fluff: 1, hatColor: '#e8a03a' }) },
+  4: { taker: catLook('white', 'calico', { k: 'kimono', c: '#e8789c', d: '#ffd05a', e: '#ffffff', dots: '#fff0f4' }, 'blossom', { bob: 1, eyes: '#ffd76a' }), gather: catLook('brown', 'tabby', { k: 'haori', c: '#4f6f5a', d: '#e8dcc8' }, 'straw'), mixer: catLook('black', '', { k: 'kimono', c: '#4a5a88', d: '#8a5a40', e: '#e8dcc8' }, 'glasses', { eyes: '#ffd75a' }), server: catLook('silver', 'tabby', { k: 'haori', c: '#8f3a4a', d: '#b8c8d8' }, 'none', { fluff: 1 }), finisher: catLook('orange', 'tabby', { k: 'kimono', c: '#7fae7a', d: '#c8484f', e: '#fff4e0', dots: '#e8f4d8' }, 'none', { bob: 1, fold: 1 }) },
+  5: { taker: catLook('grey', 'bicolor', { k: 'flight', c: '#3f6fa8', d: '#4fe0d0' }, 'cap', { fold: 1, eyes: '#ffb84a', hatColor: '#3f5a90' }), gather: catLook('orange', 'tabby', { k: 'diver', c: '#3f8a90' }, 'helmet'), mixer: catLook('#5a4452', 'tortie', { k: 'coat', c: '#ffcf3f', e: '#fff8e0' }, 'goggles', { eyes: '#ffc85a', hatColor: '#ffb04a' }), server: catLook('white', '', { k: 'sweater', c: '#3f6a98', d: '#ffffff' }, 'watch', { fluff: 1, eyes: '#6fc4ff', hatColor: '#c8484f' }), finisher: catLook('black', '', { k: 'overalls', c: '#3f9a98', d: '#ffe27a' }, 'headlamp', { eyes: '#ffd75a', hatColor: '#ffb04a' }) },
+  6: { taker: catLook('silver', 'tabby', { k: 'flight', c: '#3f6fd0', d: '#ffd05a' }, 'headset'), gather: catLook('#b97f56', '', { k: 'astro', c: '#ff9a4a', d: '#4f8fe8' }, 'headset', { eyes: '#a8e07a' }), mixer: catLook('black', 'tuxedo', { k: 'cardigan', c: '#e8eefa', d: '#6fc4ff', e: '#ff9a6a' }, 'glasses', { eyes: '#9be86a' }), server: catLook('orange', 'bicolor', { k: 'astro', c: '#f4f8ff', d: '#ff7a4a' }), finisher: catLook('cream', 'points', { k: 'flight', c: '#8a5fc0', d: '#5fe0d0' }, 'cap', { eyes: '#6fc4ff', hatColor: '#5a3f90' }) },
 };
 // Ingredients you buy in each café. Everything else is there from the start, enough for at least two potions
 const TO_BUY = { 1: ['glow', 'acorn', 'cherry', 'feather'], 2: ['coral', 'coconut'], 3: ['apricot', 'ginger', 'barley', 'buckthorn'], 4: ['yuzu', 'kinako', 'redbean', 'sesame'], 5: ['plankton', 'inkberry', 'ventspice', 'sunstone'], 6: ['freezeberry', 'nebula'] };

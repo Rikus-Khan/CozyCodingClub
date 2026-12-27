@@ -118,9 +118,9 @@ const lanternSpirit = blender('lantern', (p, o) => {
 
 MORE_CAFES[4] = {
   name: 'Plum blossom café', blurb: 'A Japanese tea room in a plum garden', W: 600, start: 260,
-  jars: [['ume', 37, 108], ['petal', 73, 75], ['matcha', 73, 108], ['yuzu', 111, 42], ['redbean', 111, 75], ['ricemilk', 111, 108], ['sesame', 149, 42], ['kinako', 149, 75], ['honey', 149, 108]].map(([k, x, y]) => ({ k, x, y })),
+  jars: [['yuzu', 37, 108], ['matcha', 73, 75], ['redbean', 73, 108], ['petal', 111, 42], ['ume', 111, 75], ['sesame', 111, 108], ['honey', 149, 42], ['ricemilk', 149, 75], ['kinako', 149, 108]].map(([k, x, y]) => ({ k, x, y })),
   tables: [[72, 206], [180, 250], [308, 214], [436, 252], [532, 206]].map(([x, y]) => ({ x, y })), tableDrop: 8, leftSeats: [436],
-  cauldron: 334, station: 238, counter: { x: 546, l: 494, r: 600 }, homes: { taker: { x: 392, y: 160 }, gather: { x: 176, y: 146 }, mixer: { x: 266, y: 138 }, server: { x: 502, y: 146 } },
+  cauldron: 334, station: 238, counter: { x: 546, l: 494, r: 600 }, homes: { taker: { x: 392, y: 160 }, gather: { x: 176, y: 146 }, mixer: { x: 266, y: 138 }, server: { x: 502, y: 146 }, finisher: { x: 576, y: 139 } },
   blocks: [[286, 114, 96, 14], [494, 114, 106, 15], [556, 150, 40, 20]], door: { x: 438, y: 125, back: true }, lanterns: [[186, 8], [282, 8], [374, 8], [486, 8]], windowLight: [[238, 54, 80], [438, 70, 90], [438, 120, 60]], plants: [],
   recipes: [
     { id: 'plumtea', name: 'Plum Garden Tea', items: ['ume', 'petal', 'honey'], cup: 'yunomi', top: 'petal', color: '#ff9cb4', from: 0 },
