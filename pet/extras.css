@@ -1,0 +1,146 @@
+/* Pixel Pet extras: how the new buttons, pages, places and decorations look */
+.logo { width: 96px; height: 96px; image-rendering: pixelated; border-radius: 14px; margin-top: 34px; }
+.game-title { font-family: var(--pixel-font); font-size: 22px; color: var(--yellow); margin: 14px 0 0; text-shadow: 0 3px 0 #a85a10; }
+canvas { image-rendering: pixelated; }
+button:focus-visible, .thing:focus-visible, .animal-card:focus-visible, .color-card:focus-visible, a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.animal-card .preview { width: 80px; height: 80px; }
+.name-preview { width: 120px; height: 120px; }
+.name-note { color: var(--muted); font-size: 20px; margin: 0 0 16px; text-align: center; }
+.name-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.back-to-pets { font-family: var(--pixel-font); font-size: 9px; padding: 12px 18px; margin: 22px 0 10px; border: 2px solid var(--muted); background: transparent; color: var(--text); border-radius: 8px; cursor: pointer; }
+.back-to-pets:hover { border-color: var(--pink); color: var(--pink); }
+.name-buttons .back-to-pets { margin: 0; }
+
+/* Music and sound buttons, on every screen */
+.sound-buttons { position: absolute; top: 12px; right: 116px; z-index: 50; display: flex; gap: 8px; }
+.sound-buttons.alone { right: 16px; }
+.sound-buttons button { font-family: var(--pixel-font); font-size: 9px; padding: 8px 10px; min-height: 30px; border: 2px solid var(--cyan); background: var(--bg); color: var(--cyan); border-radius: 6px; cursor: pointer; }
+.sound-buttons button.off { border-color: var(--muted); color: var(--muted); }
+.pause-btn { background: var(--bg); min-height: 30px; }
+
+/* The yard */
+.pet-area { isolation: isolate; touch-action: manipulation; }
+.pet-sprite { flex: none; }
+.pet-switcher { flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100% - 700px); }
+.pet-switch-btn { background: rgba(15, 14, 23, .85); min-height: 30px; }
+.pet-switch-btn.active { background: #4a1f3d; color: #ffb0e0; }
+.pet-label { text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000; }
+.pet.selected .pet-label { color: #ff9ad8; text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000; }
+.side-panel:not(.open) { box-shadow: none; visibility: hidden; transition: transform .3s, visibility 0s .3s; }
+.pet-zzz { text-shadow: 1px 1px 0 #123, -1px 1px 0 #123, 1px -1px 0 #123, -1px -1px 0 #123; }
+.wish { position: absolute; left: calc(50% + 34px); top: 34px; background: #fffdf4; border: 2px solid #3a2c20; border-radius: 12px; padding: 6px; z-index: 2; line-height: 0; }
+.wish::after { content: ''; position: absolute; left: -7px; bottom: -5px; width: 7px; height: 7px; border-radius: 50%; background: #fffdf4; border: 2px solid #3a2c20; }
+.thing { position: absolute; transform: translate(-50%, -100%); cursor: grab; touch-action: none; line-height: 0; }
+.thing.held { cursor: grabbing; filter: drop-shadow(0 0 5px var(--yellow)); }
+.visitor { position: absolute; transform: translateY(-100%); background: none; border: 0; padding: 6px; cursor: pointer; line-height: 0; }
+.visitor.met { filter: drop-shadow(0 0 5px var(--yellow)); }
+.float-up { position: absolute; z-index: 200; font-family: var(--pixel-font); font-size: 14px; color: var(--yellow); text-shadow: 2px 2px 0 #3a2c20; pointer-events: none; animation: float-up 1.3s ease-out forwards; }
+@keyframes float-up { to { transform: translateY(-46px); opacity: 0; } }
+.butterfly { position: absolute; z-index: 60; width: 14px; height: 10px; pointer-events: none; background: radial-gradient(circle at 25% 40%, #ffb347 0 4px, transparent 4px), radial-gradient(circle at 75% 40%, #ffb347 0 4px, transparent 4px); animation: flutter 11s ease-in-out infinite; }
+.butterfly.b1 { filter: hue-rotate(20deg); animation-duration: 15s; animation-delay: -4s; }
+.butterfly.b2 { filter: saturate(.2) brightness(1.4); animation-duration: 13s; animation-delay: -8s; }
+@keyframes flutter { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(90px, -40px); } 50% { transform: translate(150px, 20px); } 75% { transform: translate(40px, 45px); } }
+#hint { position: absolute; left: 50%; top: 88px; transform: translateX(-50%); z-index: 45; width: max-content; max-width: min(92%, 520px); background: #fffdf4; color: #3a2c20; border: 3px solid #3a2c20; border-radius: 10px; padding: 6px 14px; font-size: 22px; line-height: 1.2; text-align: center; pointer-events: none; }
+#toast { position: fixed; left: 50%; top: 134px; transform: translateX(-50%); z-index: 450; width: max-content; max-width: 92%; background: var(--surface); border: 2px solid var(--yellow); border-radius: 10px; padding: 8px 16px; font-size: 23px; line-height: 1.2; color: var(--yellow); text-align: center; opacity: 0; transition: opacity .25s; pointer-events: none; }
+#toast.show { opacity: 1; }
+
+/* Coins, shop, book and hide and seek buttons */
+.menu-buttons { position: fixed; bottom: 16px; left: 16px; right: 16px; display: flex; gap: 8px; align-items: center; z-index: 99; pointer-events: none; }
+.menu-buttons > * { pointer-events: auto; }
+.menu-buttons .action-btn { border-color: var(--yellow); color: var(--yellow); padding: 14px 12px; }
+#btn-book { margin-left: auto; }
+.coin-chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--pixel-font); font-size: 11px; color: var(--yellow); line-height: 1; }
+.coin-chip b { font-weight: normal; }
+
+/* Places to go */
+#place-air { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
+#place-air span { position: absolute; width: 9px; height: 7px; }
+#pond { display: none; position: absolute; left: 34%; top: 46%; width: 34%; height: 11%; z-index: 4; border-radius: 50%; background: radial-gradient(ellipse at 40% 35%, #8fdcf0 0 12%, #58b3e0 13% 55%, #3a92c8 56%); border: 7px solid #c9b98a; }
+.place-pond #pond { display: block; }
+.place-pond .tall-tree-3, .place-pond .tall-tree-6, .place-pond .tall-tree-7 { display: none; }
+.place-forest { background: linear-gradient(180deg, #f3cf9a 0%, #fbe6c0 40%, #c9a850 40%, #b08f40 60%, #8a6c30 100%); }
+.place-forest .leaves, .place-forest .canopy { filter: hue-rotate(-78deg) saturate(1.25) brightness(1.25); }
+.place-forest [class^="flower"] { filter: hue-rotate(-10deg) saturate(.8); opacity: .55; }
+.place-forest #place-air span { animation: fall linear infinite; border-radius: 0 60% 0 60%; }
+.place-ice { background: linear-gradient(180deg, #a9cbe6 0%, #dcebf7 40%, #f4f9fc 40%, #e3eff7 60%, #c9deec 100%); }
+.place-ice .leaves, .place-ice .canopy { filter: saturate(.25) brightness(2.3) hue-rotate(60deg); }
+.place-ice [class^="flower"] { opacity: 0; }
+.place-ice #place-air span { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 2px #9bc0da; animation: fall linear infinite; }
+.place-night { background: linear-gradient(180deg, #141a3e 0%, #34406e 40%, #35603f 40%, #2a4d35 60%, #1d3827 100%); }
+.place-night .leaves, .place-night .canopy, .place-night .trunk, .place-night::before { filter: brightness(.5) saturate(.8); }
+.place-night [class^="flower"] { opacity: .4; }
+.place-night .sun { background: #fff3c4; box-shadow: 0 0 30px rgba(255, 243, 196, .5); }
+.place-night .cloud { opacity: .15; }
+.place-night #place-air span { width: 6px; height: 6px; border-radius: 50%; background: #ffe66d; box-shadow: 0 0 10px 3px rgba(255, 230, 109, .6); animation: glow ease-in-out infinite alternate; }
+@keyframes fall { to { transform: translate(60px, 105vh) rotate(300deg); } }
+@keyframes glow { 0% { opacity: .15; transform: translate(0, 0); } 100% { opacity: 1; transform: translate(40px, -30px); } }
+
+/* Shop, pet book and hide and seek pages */
+.page { position: fixed; inset: 0; z-index: 300; background: var(--bg); overflow-y: auto; }
+.page-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: var(--surface); border-bottom: 2px solid var(--card); }
+.page-top h1 { font-family: var(--pixel-font); font-size: 16px; color: var(--pink); }
+.page-body { max-width: 960px; margin: 0 auto; padding: 16px 14px 40px; text-align: center; }
+.page-body h2 { font-family: var(--pixel-font); font-size: 13px; color: var(--pink); margin: 30px 0 6px; }
+.page-note { color: #c4c4d2; font-size: 23px; line-height: 1.25; margin: 10px 0 14px; white-space: pre-wrap; }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tabs .popup-btn { min-height: 40px; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+.shop-card { background: var(--surface); border: 2px solid var(--card); border-radius: 10px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.shop-card.owned { border-color: #4f8a5b; }
+.shop-card.locked { opacity: .75; }
+.shop-card .pic { width: 100%; height: 108px; border-radius: 8px; background: #5f9e48; display: flex; align-items: center; justify-content: center; }
+.shop-card h3 { font-family: var(--pixel-font); font-size: 10px; line-height: 1.5; color: var(--text); font-weight: normal; }
+.shop-card p { color: #c4c4d2; font-size: 20px; line-height: 1.1; flex: 1; }
+.shop-card .popup-btn { min-height: 38px; }
+.unknown { filter: brightness(0) opacity(.45); }
+.dots { display: flex; gap: 5px; }
+.dots span { width: 16px; height: 16px; border-radius: 4px; border: 2px dashed var(--muted); }
+.dots .got { border: 2px solid #fff; }
+.dress-row { display: flex; flex-direction: column; align-items: center; background: #5f9e48; border-radius: 12px; padding: 14px; margin: 16px 0; }
+.dress-row .page-note { color: #fff; text-shadow: 1px 1px 0 #1a3a10; margin: 8px 0; }
+.dress-row .popup-btn { background: var(--surface); }
+.seek-say { font-size: 27px; line-height: 1.2; color: var(--yellow); min-height: 34px; }
+.seek-yard { position: relative; height: min(420px, 58vh); border-radius: 14px; margin-bottom: 16px; overflow: hidden; background: linear-gradient(180deg, #87ceeb 0 26%, #90d860 26%, #60a840); }
+.bush { position: absolute; transform: translate(-50%, -100%); background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; border-radius: 12px; transition: left var(--swap, 600ms) ease-in-out, top var(--swap, 600ms) ease-in-out; }
+.bush > canvas { position: relative; z-index: 1; }
+.bush .friend { position: absolute; left: 50%; bottom: 8px; transform: translate(-50%, 0); visibility: hidden; transition: transform .3s, visibility 0s .3s; }
+.bush.peek .friend { transform: translate(-50%, -52px); visibility: visible; transition: transform .3s; }
+.bush.wrong > canvas { filter: brightness(.6); }
+
+@media (max-width: 1100px) {
+  .pet-switcher { top: 52px; max-width: 94%; }
+}
+/* Smaller screens: the yellow buttons get their own row */
+@media (max-width: 1180px) {
+  .pet-area { height: calc(100vh - 124px); height: calc(100dvh - 124px); }
+  .menu-buttons { bottom: 66px; justify-content: center; left: 6px; right: 6px; }
+  .menu-buttons .action-btn { padding: 9px 12px; }
+  #btn-book { margin-left: 0; }
+  .bottom-buttons { bottom: 10px; }
+}
+@media (max-width: 600px) {
+  .sound-buttons { right: 94px; gap: 5px; }
+  .sound-buttons button { font-size: 12px; padding: 4px 9px; }
+  .pause-btn { right: 8px; padding: 8px 9px; }
+  .menu-buttons .action-btn { font-size: 8px; padding: 10px 8px; }
+  .bottom-buttons .action-btn { font-size: 8px; padding: 13px 8px; }
+  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+  .page-top h1 { font-size: 11px; }
+  .pet-label { font-size: 9px; }
+  .pet-mini-bar-bg { width: 38px; }
+}
+/* Short screens, like a phone on its side */
+@media (max-height: 480px) {
+  .pet-area { height: calc(100vh - 100px); height: calc(100dvh - 100px); }
+  .bottom-buttons { bottom: 6px; } .menu-buttons { bottom: 53px; }
+  .bottom-buttons .action-btn { padding: 11px 12px; }
+}
+/* For players who asked their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .starfield, .pet-zzz, .butterfly, .float-up, .side-panel .stat-bar-fill.critical, #place-air span { animation: none !important; }
+  .cloud-1 { left: 20%; } .cloud-2 { left: 48%; } .cloud-3 { left: 72%; }
+  .place-forest #place-air, .place-ice #place-air { display: none; }
+}
+/* Light green behind the pets, so dark ones like the penguin are easy to see */
+.animal-card .preview, .name-preview { background: #5f9e48; border-radius: 8px; padding: 0; }
+.animal-card .preview { width: 90px; height: 90px; }
